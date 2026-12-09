@@ -21,12 +21,15 @@ builder.Services.AddScoped<IQuestaoRepositorio, QuestaoRepositorio>();
 builder.Services.AddScoped<IRespostaRepositorio, RespostaRepositorio>();
 builder.Services.AddScoped<IResultadoRepositorio, ResultadoRepositorio>();
 builder.Services.AddScoped<IProfessorRepositorio, ProfessorRepositorio>();
+builder.Services.AddScoped<ICertificadoRepositorio, CertificadoRepositorio>();
 
 // 4. Injeção de Dependências - Serviços e IA (GitHub Models)
 builder.Services.AddScoped<IAiService, AiService>();
 builder.Services.AddScoped<IAvaliacaoService, AvaliacaoService>();
 builder.Services.AddScoped<IPlanoService, PlanoService>();
 builder.Services.AddScoped<IExtracaoService, ExtracaoService>();
+builder.Services.AddScoped<PDFService>();
+builder.Services.AddScoped<ICertificadoService, CertificadoService>();
 
 // 5. Configuração de CORS para o React
 builder.Services.AddCors(options =>

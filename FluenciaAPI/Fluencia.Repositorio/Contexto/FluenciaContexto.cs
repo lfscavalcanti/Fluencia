@@ -10,6 +10,7 @@ public class FluenciaContexto : DbContext
     public DbSet<Resposta> Respostas { get; set; } = null!;
     public DbSet<Resultado> Resultados { get; set; } = null!;
     public DbSet<Professor> Professores { get; set; } = null!;
+    public DbSet<Certificado> Certificados { get; set; } = null!;
 
     public FluenciaContexto() { }
     public FluenciaContexto(DbContextOptions options) : base(options) { }
@@ -30,5 +31,6 @@ public class FluenciaContexto : DbContext
         modelBuilder.ApplyConfiguration(new QuestaoConfiguracoes());
         modelBuilder.ApplyConfiguration(new RespostaConfiguracoes());
         modelBuilder.ApplyConfiguration(new ResultadoConfiguracoes());
+        modelBuilder.ApplyConfiguration(new CertificadoConfiguracoes());
     }
 }

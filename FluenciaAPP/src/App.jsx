@@ -4,13 +4,14 @@ import Prova from './paginas/Prova/Prova.jsx';
 import Resultado from './paginas/Resultado/Resultado.jsx';
 import PainelProfessor from './paginas/PainelProfessor/PainelProfessor.jsx';
 import PaginaHistorico from './paginas/Historico/Historico.jsx';
+import PaginaMeusCertificados from './paginas/MeusCertificados/MeusCertificados.jsx';
 import alunoService from './services/aluno.js';
 
 function App() {
   const [perfilAtivo, setPerfilAtivo] = useState('aluno');
   const [aluno, setAluno] = useState(null);
   const [resultado, setResultado] = useState(null);
-  const [telaAtiva, setTelaAtiva] = useState('prova'); // 'prova' | 'historico'
+  const [telaAtiva, setTelaAtiva] = useState('prova'); // 'prova' | 'historico' | 'certificados'
 
   const handleNovoAluno = (alunoCadastrado) => {
     setAluno(alunoCadastrado);
@@ -153,6 +154,23 @@ function App() {
 
                 <button
                   type="button"
+                  onClick={() => setTelaAtiva('certificados')}
+                  style={{
+                    padding: '6px 16px',
+                    backgroundColor: telaAtiva === 'certificados' ? '#581c2b' : '#f7eff1',
+                    color: telaAtiva === 'certificados' ? '#ffffff' : '#581c2b',
+                    border: '1px solid #e5d9ce',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  Meus Certificados
+                </button>
+
+                <button
+                  type="button"
                   onClick={handleSair}
                   style={{
                     padding: '6px 16px',
@@ -178,6 +196,10 @@ function App() {
 
               {telaAtiva === 'historico' && (
                 <PaginaHistorico aluno={aluno} />
+              )}
+
+              {telaAtiva === 'certificados' && (
+                <PaginaMeusCertificados aluno={aluno} />
               )}
             </div>
           )}
