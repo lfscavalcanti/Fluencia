@@ -9,15 +9,21 @@ namespace Fluencia.Repositorio.Configuracoes
         public void Configure(EntityTypeBuilder<Questao> builder)
         {
             builder.HasKey(q => q.Id);
-            builder.Property(q => q.Nivel).IsRequired().HasMaxLength(50);
+            builder.Property(q => q.ProfessorId).IsRequired();
+            builder.Property(q => q.Nivel).IsRequired().HasMaxLength(2);
             builder.Property(q => q.Topico).IsRequired().HasMaxLength(100);
-            builder.Property(q => q.Enunciado).IsRequired();
-            builder.Property(q => q.OpcaoA).IsRequired();
-            builder.Property(q => q.OpcaoB).IsRequired();
-            builder.Property(q => q.OpcaoC).IsRequired();
-            builder.Property(q => q.OpcaoD).IsRequired();
-            builder.Property(q => q.OpcaoE).IsRequired();
+            builder.Property(q => q.Enunciado).IsRequired().HasMaxLength(1000);
+            builder.Property(q => q.OpcaoA).IsRequired().HasMaxLength(500);
+            builder.Property(q => q.OpcaoB).IsRequired().HasMaxLength(500);
+            builder.Property(q => q.OpcaoC).IsRequired().HasMaxLength(500);
+            builder.Property(q => q.OpcaoD).IsRequired().HasMaxLength(500);
+            builder.Property(q => q.OpcaoE).HasMaxLength(500);
             builder.Property(q => q.RespostaCorreta).IsRequired();
+            builder.Property(q => q.Ativa).IsRequired().HasDefaultValue(true);
+            builder.Property(q => q.DataCriacao).IsRequired();
+            builder.Property(q => q.DataAtualizacao).IsRequired();
+
+            builder.HasIndex(q => q.ProfessorId);
         }
     }
 }

@@ -12,7 +12,16 @@ namespace Fluencia.Repositorio
 
         public async Task Adicionar(Questao questao)
         {
+            questao.DataCriacao = DateTime.Now;
+            questao.DataAtualizacao = DateTime.Now;
             await _contexto.Questoes.AddAsync(questao);
+            await _contexto.SaveChangesAsync();
+        }
+
+        public async Task Atualizar(Questao questao)
+        {
+            questao.DataAtualizacao = DateTime.Now;
+            _contexto.Questoes.Update(questao);
             await _contexto.SaveChangesAsync();
         }
 
@@ -21,9 +30,37 @@ namespace Fluencia.Repositorio
             return await _contexto.Questoes.FindAsync(id);
         }
 
+        public async Task<Questao?> BuscarPorIdEProfessor(int id, int professorId)
+        {
+            return await _contexto.Questoes
+                .Where(q => q.Id == id && q.ProfessorId == professorId)
+                .FirstOrDefaultAsync();
+        }
+
         public async Task<List<Questao>> ListarTodos()
         {
-            return await _contexto.Questoes.ToListAsync();
+            return await _contexto.Questoes
+                .Where(q => q.Ativa)
+                .OrderByDescending(q => q.DataCriacao)
+                .ToListAsync();
+        }
+
+        public async Task<List<Questao>> ListarPorProfessor(int professorId)
+        {
+            return await _contexto.Questoes
+                .Where(q => q.ProfessorId == professorId && q.Ativa)
+                .OrderByDescending(q => q.DataCriacao)
+                .ToListAsync();
+        }
+
+        public async Task DeletarSoft(int id)
+        {
+            var questao = await BuscarPorId(id);
+            if (questao != null)
+            {
+                questao.Ativa = false;
+                await Atualizar(questao);
+            }
         }
 
         public async Task Remover(int id)

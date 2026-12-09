@@ -11,17 +11,128 @@ namespace Fluencia.Api.Controllers
     public class QuestaoController : ControllerBase
     {
         private readonly IQuestaoRepositorio _questaoRepositorio;
+        private readonly IQuestaoService _questaoService;
         private readonly IExtracaoService _extracaoService;
 
         public QuestaoController(
             IQuestaoRepositorio questaoRepositorio,
+            IQuestaoService questaoService,
             IExtracaoService extracaoService)
         {
             _questaoRepositorio = questaoRepositorio;
+            _questaoService = questaoService;
             _extracaoService = extracaoService;
         }
 
-        // POST api/questao/cadastrar - Cadastro manual pelo professor
+        // GET api/questao/professor/{professorId} - Nova: Listar questões do professor
+        [HttpGet]
+        [Route("professor/{professorId}")]
+        public async Task<IActionResult> ListarPorProfessor(int professorId)
+        {
+            try
+            {
+                if (professorId <= 0)
+                    return BadRequest("ProfessorId inválido.");
+
+                var questoes = await _questaoService.ListarPorProfessor(professorId);
+                return Ok(questoes);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // POST api/questao/criar - Nova: Criar questão
+        [HttpPost]
+        [Route("criar")]
+        public async Task<IActionResult> Criar([FromBody] CriarQuestaoModel model)
+        {
+            try
+            {
+                if (model.ProfessorId <= 0)
+                    return BadRequest("ProfessorId é obrigatório.");
+
+                var questao = new Questao
+                {
+                    ProfessorId = model.ProfessorId,
+                    Nivel = model.Nivel,
+                    Topico = model.Topico,
+                    Enunciado = model.Enunciado,
+                    OpcaoA = model.OpcaoA,
+                    OpcaoB = model.OpcaoB,
+                    OpcaoC = model.OpcaoC,
+                    OpcaoD = model.OpcaoD,
+                    RespostaCorreta = model.RespostaCorreta,
+                    Ativa = true
+                };
+
+                var questaoSalva = await _questaoService.Criar(questao);
+                return Ok(questaoSalva);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // PUT api/questao/{id} - Nova: Editar questão
+        [HttpPut]
+        [Route("{id}")]
+        public async Task<IActionResult> Editar(int id, [FromBody] EditarQuestaoModel model)
+        {
+            try
+            {
+                var questao = await _questaoService.BuscarPorId(id);
+                if (questao == null)
+                    return NotFound("Questão não encontrada.");
+
+                if (questao.ProfessorId != model.ProfessorId)
+                    return Forbid("Você não tem permissão para editar esta questão.");
+
+                questao.Nivel = model.Nivel ?? questao.Nivel;
+                questao.Topico = model.Topico ?? questao.Topico;
+                questao.Enunciado = model.Enunciado ?? questao.Enunciado;
+                questao.OpcaoA = model.OpcaoA ?? questao.OpcaoA;
+                questao.OpcaoB = model.OpcaoB ?? questao.OpcaoB;
+                questao.OpcaoC = model.OpcaoC ?? questao.OpcaoC;
+                questao.OpcaoD = model.OpcaoD ?? questao.OpcaoD;
+                if (model.RespostaCorreta != '\0')
+                    questao.RespostaCorreta = model.RespostaCorreta;
+
+                var questaoAtualizada = await _questaoService.Atualizar(questao);
+                return Ok(questaoAtualizada);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // DELETE api/questao/{id} - Nova: Deletar questão (soft delete)
+        [HttpDelete]
+        [Route("{id}")]
+        public async Task<IActionResult> Deletar(int id, [FromQuery] int professorId)
+        {
+            try
+            {
+                var questao = await _questaoService.BuscarPorId(id);
+                if (questao == null)
+                    return NotFound("Questão não encontrada.");
+
+                if (questao.ProfessorId != professorId)
+                    return Forbid("Você não tem permissão para deletar esta questão.");
+
+                await _questaoService.DeletarSoft(id);
+                return Ok("Questão deletada com sucesso.");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // POST api/questao/cadastrar - Existente
         [HttpPost]
         [Route("cadastrar")]
         public async Task<IActionResult> Cadastrar([FromBody] CadastrarQuestaoModel model)
@@ -50,7 +161,7 @@ namespace Fluencia.Api.Controllers
             }
         }
 
-        // POST api/questao/upload - Importação em lote de arquivo .txt ou .docx
+        // POST api/questao/upload - Existente
         [HttpPost]
         [Route("upload")]
         public async Task<IActionResult> Upload(IFormFile arquivo)
@@ -70,7 +181,7 @@ namespace Fluencia.Api.Controllers
             }
         }
 
-        // GET api/questao/listar
+        // GET api/questao/listar - Existente
         [HttpGet]
         [Route("listar")]
         public async Task<IActionResult> ListarTodos()
@@ -86,7 +197,7 @@ namespace Fluencia.Api.Controllers
             }
         }
 
-        // GET api/questao/obter/{id}
+        // GET api/questao/obter/{id} - Existente
         [HttpGet]
         [Route("obter/{id}")]
         public async Task<IActionResult> ObterPorId(int id)
@@ -106,7 +217,7 @@ namespace Fluencia.Api.Controllers
             }
         }
 
-        // DELETE api/questao/remover/{id}
+        // DELETE api/questao/remover/{id} - Existente
         [HttpDelete]
         [Route("remover/{id}")]
         public async Task<IActionResult> Remover(int id)

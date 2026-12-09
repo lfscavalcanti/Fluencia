@@ -1,444 +1,449 @@
-import { useState, useEffect } from "react";
-import style from "./PainelProfessor.module.css";
-import ProfessorAPI from "../../services/professorAPI";
+import { useState, useEffect } from 'react';
+import styles from './PainelProfessor.module.css';
+import professorService from '../../services/professor';
+import PaginaGestaoQuestoes from '../GestaoQuestoes/GestaoQuestoes';
 
-export function PainelProfessor({ onVoltar }) {
-    const [professor, setProfessor] = useState(null);
-    const [codigo, setCodigo] = useState("");
-    const [senha, setSenha] = useState("");
-    const [novaSenha, setNovaSenha] = useState("");
-    const [confirmarSenha, setConfirmarSenha] = useState("");
-    const [telaTrocarSenha, setTelaTrocarSenha] = useState(false);
+const PainelProfessor = ({ onVoltar }) => {
+  const [professor, setProfessor] = useState(null);
+  const [codigo, setCodigo] = useState('');
+  const [senha, setSenha] = useState('');
+  const [novaSenha, setNovaSenha] = useState('');
+  const [confirmarSenha, setConfirmarSenha] = useState('');
+  const [telaTrocarSenha, setTelaTrocarSenha] = useState(false);
 
-    const [abaAtiva, setAbaAtiva] = useState("alunos");
-    const [alunos, setAlunos] = useState([]);
-    const [alunoSelecionado, setAlunoSelecionado] = useState(null);
-    const [resultadosAluno, setResultadosAluno] = useState([]);
+  const [abaAtiva, setAbaAtiva] = useState('alunos');
+  const [alunos, setAlunos] = useState([]);
+  const [alunoSelecionado, setAlunoSelecionado] = useState(null);
+  const [resultadosAluno, setResultadosAluno] = useState([]);
 
-    const [novaQuestao, setNovaQuestao] = useState({
-        nivel: "A1",
-        topico: "",
-        enunciado: "",
-        opcaoA: "",
-        opcaoB: "",
-        opcaoC: "",
-        opcaoD: "",
-        opcaoE: "Não sei responder",
-        respostaCorreta: "B"
-    });
+  const [novaQuestao, setNovaQuestao] = useState({
+    nivel: 'A1',
+    topico: '',
+    enunciado: '',
+    opcaoA: '',
+    opcaoB: '',
+    opcaoC: '',
+    opcaoD: '',
+    opcaoE: 'Não sei responder',
+    respostaCorreta: 'B'
+  });
 
-    const [erro, setErro] = useState("");
-    const [sucesso, setSucesso] = useState("");
-    const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState(null);
+  const [sucesso, setSucesso] = useState(null);
 
-    useEffect(() => {
-        if (professor && !professor.primeiroAcesso) {
-            carregarAlunos();
+  useEffect(() => {
+    if (professor && !professor.primeiroAcesso) {
+      carregarAlunos();
+    }
+  }, [professor]);
+
+  const carregarAlunos = () => {
+    professorService.listarAlunos()
+      .then((res) => setAlunos(res.data))
+      .catch(() => setErro('Não foi possível carregar os alunos.'));
+  };
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    setErro(null);
+    setSucesso(null);
+
+    professorService.login(codigo, senha)
+      .then((res) => {
+        setProfessor(res.data);
+        if (res.data.primeiroAcesso) {
+          setTelaTrocarSenha(true);
         }
-    }, [professor]);
+      })
+      .catch(() => setErro('Código ou senha incorretos.'));
+  };
 
-    async function carregarAlunos() {
-        try {
-            setCarregando(true);
-            const dados = await ProfessorAPI.listarAlunosAsync();
-            setAlunos(dados);
-        } catch {
-            setErro("Não foi possível carregar a lista de alunos.");
-        } finally {
-            setCarregando(false);
-        }
+  const handleTrocarSenha = (e) => {
+    e.preventDefault();
+    setErro(null);
+
+    if (novaSenha.length !== 4) {
+      setErro('A nova senha deve ter 4 dígitos.');
+      return;
     }
 
-    async function handleLogin(e) {
-        e.preventDefault();
-        setErro("");
-        setSucesso("");
-
-        try {
-            const dados = await ProfessorAPI.loginAsync(codigo, senha);
-            setProfessor(dados);
-
-            if (dados.primeiroAcesso) {
-                setTelaTrocarSenha(true);
-            }
-        } catch {
-            setErro("Código de acesso ou senha incorretos.");
-        }
+    if (novaSenha !== confirmarSenha) {
+      setErro('As senhas não coincidem.');
+      return;
     }
 
-    async function handleTrocarSenha(e) {
-        e.preventDefault();
-        setErro("");
+    professorService.alterarSenha(professor.id, novaSenha)
+      .then(() => {
+        setSucesso('Senha alterada com sucesso!');
+        setTelaTrocarSenha(false);
+        setProfessor({ ...professor, primeiroAcesso: false });
+      })
+      .catch(() => setErro('Erro ao alterar senha.'));
+  };
 
-        if (novaSenha.length !== 4) {
-            setErro("A nova senha deve ter exatamente 4 dígitos numéricos.");
-            return;
+  const handleVerResultados = (aluno) => {
+    setAlunoSelecionado(aluno);
+    setResultadosAluno([]);
+    setErro(null);
+
+    professorService.obterResultadosAluno(aluno.id)
+      .then((res) => {
+        const dados = res.data;
+        if (dados && !Array.isArray(dados)) {
+          setResultadosAluno([dados]);
+        } else if (Array.isArray(dados)) {
+          setResultadosAluno(dados);
         }
+      })
+      .catch(() => setErro('Nenhum teste encontrado para este aluno.'));
+  };
 
-        if (novaSenha !== confirmarSenha) {
-            setErro("A confirmação de senha não confere.");
-            return;
-        }
+  const handleSalvarQuestao = (e) => {
+    e.preventDefault();
+    setErro(null);
+    setSucesso(null);
 
-        try {
-            await ProfessorAPI.alterarSenhaAsync(professor.id, novaSenha);
-            setSucesso("Senha alterada com sucesso! Bem-vindo(a) ao painel.");
-            setTelaTrocarSenha(false);
-            setProfessor({ ...professor, primeiroAcesso: false });
-        } catch {
-            setErro("Erro ao alterar senha. Tente novamente.");
-        }
-    }
+    professorService.cadastrarQuestao(novaQuestao)
+      .then(() => {
+        setSucesso('Questão cadastrada com sucesso!');
+        setNovaQuestao({
+          nivel: 'A1',
+          topico: '',
+          enunciado: '',
+          opcaoA: '',
+          opcaoB: '',
+          opcaoC: '',
+          opcaoD: '',
+          opcaoE: 'Não sei responder',
+          respostaCorreta: 'B'
+        });
+      })
+      .catch(() => setErro('Erro ao cadastrar questão.'));
+  };
 
-    async function handleVerResultados(aluno) {
-        setAlunoSelecionado(aluno);
-        setResultadosAluno([]);
-        setErro("");
-
-        try {
-            const dados = await ProfessorAPI.obterResultadosAlunoAsync(aluno.id);
-            setResultadosAluno(dados);
-        } catch {
-            setErro("Não foi possível carregar o histórico de testes deste aluno.");
-        }
-    }
-
-    async function handleSalvarQuestao(e) {
-        e.preventDefault();
-        setErro("");
-        setSucesso("");
-
-        try {
-            await ProfessorAPI.cadastrarQuestaoAsync(novaQuestao);
-            setSucesso("Questão cadastrada com sucesso na prova!");
-            setNovaQuestao({
-                nivel: "A1",
-                topico: "",
-                enunciado: "",
-                opcaoA: "",
-                opcaoB: "",
-                opcaoC: "",
-                opcaoD: "",
-                opcaoE: "Não sei responder",
-                respostaCorreta: "B"
-            });
-        } catch {
-            setErro("Erro ao cadastrar a questão. Verifique todos os campos.");
-        }
-    }
-
-    // Tela de Trocar Senha no 1º Acesso
-    if (telaTrocarSenha) {
-        return (
-            <div className={style.box_login}>
-                <h2 className={style.titulo}>Primeiro Acesso</h2>
-                <p className={style.subtitulo}>Por segurança, cadastre sua nova senha de 4 dígitos.</p>
-
-                {erro && <div className={style.erro}>{erro}</div>}
-
-                <form onSubmit={handleTrocarSenha}>
-                    <div className={style.campo_form}>
-                        <label>Nova Senha (4 dígitos):</label>
-                        <input
-                            type="password"
-                            maxLength="4"
-                            placeholder="Ex: 2468"
-                            value={novaSenha}
-                            onChange={(e) => setNovaSenha(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <div className={style.campo_form}>
-                        <label>Confirmar Nova Senha:</label>
-                        <input
-                            type="password"
-                            maxLength="4"
-                            placeholder="Repita a senha"
-                            value={confirmarSenha}
-                            onChange={(e) => setConfirmarSenha(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <button type="submit" className={style.btn_salvar_questao}>
-                        Salvar Nova Senha e Acessar
-                    </button>
-                </form>
-            </div>
-        );
-    }
-
-    // Tela de Login do Professor
-    if (!professor) {
-        return (
-            <div className={style.box_login}>
-                <h2 className={style.titulo}>Área do Professor</h2>
-                <p className={style.subtitulo}>Acesso exclusivo para docentes da Art Manha</p>
-
-                {erro && <div className={style.erro}>{erro}</div>}
-
-                <form onSubmit={handleLogin}>
-                    <div className={style.campo_form}>
-                        <label>Código de Acesso (4 dígitos):</label>
-                        <input
-                            type="text"
-                            maxLength="4"
-                            placeholder="Ex: 0001"
-                            value={codigo}
-                            onChange={(e) => setCodigo(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <div className={style.campo_form}>
-                        <label>Senha:</label>
-                        <input
-                            type="password"
-                            maxLength="10"
-                            placeholder="Digite sua senha"
-                            value={senha}
-                            onChange={(e) => setSenha(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <button type="submit" className={style.btn_salvar_questao}>
-                        Entrar no Painel
-                    </button>
-
-                    <button type="button" onClick={onVoltar} className={style.btn_sair}>
-                        Voltar para Área do Aluno
-                    </button>
-                </form>
-            </div>
-        );
-    }
-
-    // Painel Principal do Professor (Logado)
+  // 1. Tela de Trocar Senha no 1º Acesso
+  if (telaTrocarSenha) {
     return (
-        <div className={style.container}>
-            <div className={style.cabecalho}>
-                <div>
-                    <h2 className={style.titulo}>Painel do Docente</h2>
-                    <p className={style.subtitulo}>Professor: {professor.nome} (Código: {professor.codigo})</p>
-                </div>
-                <button type="button" onClick={() => setProfessor(null)} className={style.btn_ver_detalhes}>
-                    Sair
-                </button>
-            </div>
+      <div className={styles.box_login}>
+        <h3 style={{ textAlign: 'center', color: '#4a1525', marginBottom: '8px' }}>Primeiro Acesso</h3>
+        <p style={{ textAlign: 'center', fontSize: '12px', color: '#666', marginBottom: '15px' }}>
+          Defina sua nova senha de 4 dígitos.
+        </p>
 
-            <div className={style.nav_abas}>
-                <button
-                    type="button"
-                    className={`${style.aba} ${abaAtiva === "alunos" ? style.aba_ativa : ""}`}
-                    onClick={() => { setAbaAtiva("alunos"); setAlunoSelecionado(null); }}
-                >
-                    Alunos e Resultados
-                </button>
-                <button
-                    type="button"
-                    className={`${style.aba} ${abaAtiva === "questoes" ? style.aba_ativa : ""}`}
-                    onClick={() => setAbaAtiva("questoes")}
-                >
-                    Cadastrar Nova Questão
-                </button>
-            </div>
+        {erro && <p className={styles.erro}>{erro}</p>}
 
-            {erro && <div className={style.erro}>{erro}</div>}
-            {sucesso && <div className={style.sucesso}>{sucesso}</div>}
+        <form onSubmit={handleTrocarSenha}>
+          <div className={styles.campo}>
+            <label>Nova Senha (4 dígitos):</label>
+            <input
+              type="password"
+              maxLength="4"
+              value={novaSenha}
+              onChange={(e) => setNovaSenha(e.target.value)}
+              placeholder="Ex: 2468"
+              required
+            />
+          </div>
 
-            {abaAtiva === "alunos" && (
-                <div>
-                    <h3>Alunos Cadastrados</h3>
-                    {carregando ? (
-                        <p>Carregando alunos...</p>
-                    ) : alunos.length === 0 ? (
-                        <p>Nenhum aluno cadastrado até o momento.</p>
-                    ) : (
-                        <table className={style.tabela}>
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Nome</th>
-                                    <th>E-mail</th>
-                                    <th>Data Cadastro</th>
-                                    <th>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {alunos.map((a) => (
-                                    <tr key={a.id}>
-                                        <td>#{a.id}</td>
-                                        <td><strong>{a.nome}</strong></td>
-                                        <td>{a.email}</td>
-                                        <td>{new Date(a.dataCadastro).toLocaleDateString()}</td>
-                                        <td>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleVerResultados(a)}
-                                                className={style.btn_ver_detalhes}
-                                            >
-                                                Ver Resultados
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    )}
+          <div className={styles.campo}>
+            <label>Confirmar Senha:</label>
+            <input
+              type="password"
+              maxLength="4"
+              value={confirmarSenha}
+              onChange={(e) => setConfirmarSenha(e.target.value)}
+              placeholder="Repita a senha"
+              required
+            />
+          </div>
 
-                    {alunoSelecionado && (
-                        <div className={style.card_detalhes}>
-                            <h3>Histórico de Testes: {alunoSelecionado.nome}</h3>
-                            {resultadosAluno.length === 0 ? (
-                                <p>Este aluno ainda não concluiu nenhum teste de nivelamento.</p>
-                            ) : (
-                                resultadosAluno.map((res) => (
-                                    <div key={res.id} className={style.item_resultado}>
-                                        <div className={style.cabecalho_resultado}>
-                                            <span className={style.badge_nivel}>Nível: {res.nivelIdentificado}</span>
-                                            <span className={style.data_resultado}>
-                                                {new Date(res.dataAvaliacao).toLocaleString()}
-                                            </span>
-                                        </div>
-                                        <div className={style.linha_topico}>
-                                            <strong>Tópicos Dominados:</strong> {res.topicosDominados || "Nenhum"}
-                                        </div>
-                                        <div className={style.linha_topico}>
-                                            <strong>Tópicos a Melhorar:</strong> {res.topicosPendentes || "Nenhum"}
-                                        </div>
-                                        <div className={style.plano_texto}>
-                                            <strong>Plano de Estudos Gerado pela IA:</strong>
-                                            <p>{res.planoEstudos}</p>
-                                        </div>
-                                    </div>
-                                ))
-                            )}
-                        </div>
-                    )}
-                </div>
-            )}
-
-            {abaAtiva === "questoes" && (
-                <form onSubmit={handleSalvarQuestao}>
-                    <h3>Nova Questão para a Prova</h3>
-
-                    <div className={style.linha_dupla}>
-                        <div className={style.campo_form}>
-                            <label>Nível (CEFR):</label>
-                            <select
-                                value={novaQuestao.nivel}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, nivel: e.target.value })}
-                            >
-                                <option value="A1">A1 - Iniciante</option>
-                                <option value="A2">A2 - Básico</option>
-                                <option value="B1">B1 - Intermediário</option>
-                                <option value="B2">B2 - Intermediário Superior</option>
-                                <option value="C1">C1 - Avançado</option>
-                                <option value="C2">C2 - Proficiente</option>
-                            </select>
-                        </div>
-
-                        <div className={style.campo_form}>
-                            <label>Tópico Gramatical:</label>
-                            <input
-                                type="text"
-                                placeholder="Ex: Verb To Be, Simple Past..."
-                                value={novaQuestao.topico}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, topico: e.target.value })}
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div className={style.campo_form}>
-                        <label>Enunciado da Questão:</label>
-                        <textarea
-                            rows="3"
-                            placeholder="Ex: My sister ___ a teacher at a music school."
-                            value={novaQuestao.enunciado}
-                            onChange={(e) => setNovaQuestao({ ...novaQuestao, enunciado: e.target.value })}
-                            required
-                        />
-                    </div>
-
-                    <div className={style.linha_dupla}>
-                        <div className={style.campo_form}>
-                            <label>Opção A:</label>
-                            <input
-                                type="text"
-                                value={novaQuestao.opcaoA}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoA: e.target.value })}
-                                required
-                            />
-                        </div>
-
-                        <div className={style.campo_form}>
-                            <label>Opção B:</label>
-                            <input
-                                type="text"
-                                value={novaQuestao.opcaoB}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoB: e.target.value })}
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div className={style.linha_dupla}>
-                        <div className={style.campo_form}>
-                            <label>Opção C:</label>
-                            <input
-                                type="text"
-                                value={novaQuestao.opcaoC}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoC: e.target.value })}
-                                required
-                            />
-                        </div>
-
-                        <div className={style.campo_form}>
-                            <label>Opção D:</label>
-                            <input
-                                type="text"
-                                value={novaQuestao.opcaoD}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoD: e.target.value })}
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div className={style.linha_dupla}>
-                        <div className={style.campo_form}>
-                            <label>Opção E (Elimina o Chute):</label>
-                            <input
-                                type="text"
-                                value={novaQuestao.opcaoE}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoE: e.target.value })}
-                                required
-                            />
-                        </div>
-
-                        <div className={style.campo_form}>
-                            <label>Alternativa Correta (Gabarito):</label>
-                            <select
-                                value={novaQuestao.respostaCorreta}
-                                onChange={(e) => setNovaQuestao({ ...novaQuestao, respostaCorreta: e.target.value })}
-                            >
-                                <option value="A">Opção A</option>
-                                <option value="B">Opção B</option>
-                                <option value="C">Opção C</option>
-                                <option value="D">Opção D</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button type="submit" className={style.btn_salvar_questao}>
-                        Cadastrar Questão na Prova
-                    </button>
-                </form>
-            )}
-        </div>
+          <button type="submit" className={styles.btn_salvar}>
+            Salvar e Entrar
+          </button>
+        </form>
+      </div>
     );
-}
+  }
+
+  // 2. Tela de Login do Professor
+  if (!professor) {
+    return (
+      <div className={styles.box_login}>
+        <h3 style={{ textAlign: 'center', color: '#4a1525', marginBottom: '8px' }}>Área do Professor</h3>
+        <p style={{ textAlign: 'center', fontSize: '12px', color: '#666', marginBottom: '15px' }}>
+          Acesso exclusivo para docentes da Art Manha
+        </p>
+
+        {erro && <p className={styles.erro}>{erro}</p>}
+
+        <form onSubmit={handleLogin}>
+          <div className={styles.campo}>
+            <label>Código de Acesso (4 dígitos):</label>
+            <input
+              type="text"
+              maxLength="4"
+              value={codigo}
+              onChange={(e) => setCodigo(e.target.value)}
+              placeholder="Ex: 0001"
+              required
+            />
+          </div>
+
+          <div className={styles.campo}>
+            <label>Senha:</label>
+            <input
+              type="password"
+              maxLength="10"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              placeholder="Digite sua senha"
+              required
+            />
+          </div>
+
+          <button type="submit" className={styles.btn_salvar}>
+            Entrar
+          </button>
+
+          <button
+            type="button"
+            onClick={onVoltar}
+            className={styles.btn_sair}
+            style={{ width: '100%', marginTop: '10px' }}
+          >
+            Voltar para o Aluno
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  // 3. Painel Principal do Professor (Logado)
+  return (
+    <div className={styles.card}>
+      <div className={styles.cabecalho}>
+        <div>
+          <h2 className={styles.titulo}>Painel do Docente</h2>
+          <p className={styles.subtitulo}>Professor: {professor.nome} (Código: {professor.codigo})</p>
+        </div>
+        <button type="button" onClick={() => setProfessor(null)} className={styles.btn_sair}>
+          Sair
+        </button>
+      </div>
+
+      <div className={styles.nav_abas}>
+        <button
+          type="button"
+          className={`${styles.aba} ${abaAtiva === 'alunos' ? styles.aba_ativa : ''}`}
+          onClick={() => { setAbaAtiva('alunos'); setAlunoSelecionado(null); }}
+        >
+          Alunos e Resultados
+        </button>
+        <button
+          type="button"
+          className={`${styles.aba} ${abaAtiva === 'questoes' ? styles.aba_ativa : ''}`}
+          onClick={() => setAbaAtiva('questoes')}
+        >
+          Cadastrar Questão
+        </button>
+        <button
+          type="button"
+          className={`${styles.aba} ${abaAtiva === 'gerenciar' ? styles.aba_ativa : ''}`}
+          onClick={() => setAbaAtiva('gerenciar')}
+        >
+          Gerenciar Questões
+        </button>
+      </div>
+
+      {erro && <p className={styles.erro}>{erro}</p>}
+      {sucesso && <p className={styles.sucesso}>{sucesso}</p>}
+
+      {/* ABA 1: LISTA DE ALUNOS */}
+      {abaAtiva === 'alunos' && (
+        <div>
+          <table className={styles.tabela}>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Cadastro</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {alunos.map((a) => (
+                <tr key={a.id}>
+                  <td>#{a.id}</td>
+                  <td><strong>{a.nome}</strong></td>
+                  <td>{a.email}</td>
+                  <td>{new Date(a.dataCadastro).toLocaleDateString()}</td>
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => handleVerResultados(a)}
+                      className={styles.btn_pequeno}
+                    >
+                      Ver Resultados
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {alunoSelecionado && (
+            <div className={styles.card_detalhes}>
+              <h4>Histórico: {alunoSelecionado.nome}</h4>
+              {resultadosAluno.length === 0 ? (
+                <p style={{ fontSize: '12px', color: '#666' }}>Nenhum teste concluído por este aluno.</p>
+              ) : (
+                resultadosAluno.map((res) => (
+                  <div key={res.id} className={styles.item_historico}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                      <strong>Nível: {res.nivelIdentificado}</strong>
+                      <span style={{ fontSize: '11px', color: '#777' }}>
+                        {new Date(res.dataAvaliacao).toLocaleString()}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '12px', marginBottom: '4px' }}>
+                      <strong>Dominados:</strong> {res.topicosDominados || 'Nenhum'}
+                    </div>
+                    <div style={{ fontSize: '12px', marginBottom: '4px' }}>
+                      <strong>A Melhorar:</strong> {res.topicosPendentes || 'Nenhum'}
+                    </div>
+                    <div className={styles.plano_box}>
+                      <strong>Plano de Estudos (IA):</strong>
+                      <p style={{ margin: '4px 0 0 0' }}>{res.planoEstudos}</p>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ABA 2: CADASTRAR QUESTÃO */}
+      {abaAtiva === 'questoes' && (
+        <form onSubmit={handleSalvarQuestao}>
+          <div className={styles.linha_dupla}>
+            <div className={styles.campo}>
+              <label>Nível (CEFR):</label>
+              <select
+                value={novaQuestao.nivel}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, nivel: e.target.value })}
+              >
+                <option value="A1">A1 - Iniciante</option>
+                <option value="A2">A2 - Básico</option>
+                <option value="B1">B1 - Intermediário</option>
+                <option value="B2">B2 - Intermediário Superior</option>
+                <option value="C1">C1 - Avançado</option>
+                <option value="C2">C2 - Proficiente</option>
+              </select>
+            </div>
+
+            <div className={styles.campo}>
+              <label>Tópico Gramatical:</label>
+              <input
+                type="text"
+                placeholder="Ex: Verb To Be, Simple Past..."
+                value={novaQuestao.topico}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, topico: e.target.value })}
+                required
+              />
+            </div>
+          </div>
+
+          <div className={styles.campo}>
+            <label>Enunciado da Pergunta:</label>
+            <textarea
+              rows="3"
+              placeholder="Digite a pergunta da prova..."
+              value={novaQuestao.enunciado}
+              onChange={(e) => setNovaQuestao({ ...novaQuestao, enunciado: e.target.value })}
+              required
+            />
+          </div>
+
+          <div className={styles.linha_dupla}>
+            <div className={styles.campo}>
+              <label>Opção A:</label>
+              <input
+                type="text"
+                value={novaQuestao.opcaoA}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoA: e.target.value })}
+                required
+              />
+            </div>
+            <div className={styles.campo}>
+              <label>Opção B:</label>
+              <input
+                type="text"
+                value={novaQuestao.opcaoB}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoB: e.target.value })}
+                required
+              />
+            </div>
+          </div>
+
+          <div className={styles.linha_dupla}>
+            <div className={styles.campo}>
+              <label>Opção C:</label>
+              <input
+                type="text"
+                value={novaQuestao.opcaoC}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoC: e.target.value })}
+                required
+              />
+            </div>
+            <div className={styles.campo}>
+              <label>Opção D:</label>
+              <input
+                type="text"
+                value={novaQuestao.opcaoD}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoD: e.target.value })}
+                required
+              />
+            </div>
+          </div>
+
+          <div className={styles.linha_dupla}>
+            <div className={styles.campo}>
+              <label>Opção E (Elimina o Chute):</label>
+              <input
+                type="text"
+                value={novaQuestao.opcaoE}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, opcaoE: e.target.value })}
+                required
+              />
+            </div>
+
+            <div className={styles.campo}>
+              <label>Gabarito Correto:</label>
+              <select
+                value={novaQuestao.respostaCorreta}
+                onChange={(e) => setNovaQuestao({ ...novaQuestao, respostaCorreta: e.target.value })}
+              >
+                <option value="A">Opção A</option>
+                <option value="B">Opção B</option>
+                <option value="C">Opção C</option>
+                <option value="D">Opção D</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" className={styles.btn_salvar}>
+            Salvar Questão
+          </button>
+        </form>
+      )}
+      {/* ABA 3: GERENCIAR QUESTÕES */}
+      {abaAtiva === 'gerenciar' && (
+        <PaginaGestaoQuestoes professor={professor} />
+      )}
+    </div>
+  );
+};
 
 export default PainelProfessor;
