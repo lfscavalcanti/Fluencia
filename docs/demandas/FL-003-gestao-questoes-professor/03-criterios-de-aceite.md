@@ -1,6 +1,6 @@
 # FL-003: Critérios de Aceite - Gestão de Questões do Professor
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO
 
 ---
@@ -137,12 +137,12 @@
 
 ### CA-012: Auditoria - DataCriacao e DataAtualizacao
 
-**Dado** que questão #15 foi criada em 16/01/2026 15:30  
+**Dado** que questão #15 foi criada em 09/12/2026 15:30  
 **Quando** professor visualiza questão  
-**Então** mostra "Criada em: 16 de Jan de 2026"
+**Então** mostra "Criada em: 09 de Dez de 2026"
 
-**E** quando edita questão em 16/01/2026 16:00  
-**Então** mostra "Última atualização: 16 de Jan de 2026 às 16:00"
+**E** quando edita questão em 09/12/2026 16:00  
+**Então** mostra "Última atualização: 09 de Dez de 2026 às 16:00"
 
 ---
 
@@ -224,4 +224,5 @@
 **Documento:** `03-criterios-de-aceite.md`  
 **Status:** ✅ COMPLETO  
 **Próximo:** Etapa 4 (Exploração Repositório)
+
 

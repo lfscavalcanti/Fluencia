@@ -1,12 +1,13 @@
-ï»¿# FL-003: Entrega - GestÃ£o de QuestÃµes do Professor
+# FL-003: Entrega - Gestão de Questões do Professor
 
-**Status:** â³ AGUARDANDO CONCLUSÃƒO
+**Status:** ? AGUARDANDO CONCLUSÃO
 
 ---
 
-## ğŸ¯ Objetivo
+## ?? Objetivo
 
-Consolidar entrega apÃ³s Etapa 9.
+Consolidar entrega após Etapa 9.
 
-**PrÃ³ximo:** Deploy em staging
+**Próximo:** Deploy em staging
+
 

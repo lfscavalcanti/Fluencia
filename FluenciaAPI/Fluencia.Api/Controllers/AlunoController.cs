@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using FluenciaAPI.Dominio;
 using Fluencia.Api.Models;
@@ -17,26 +20,35 @@ namespace Fluencia.Api.Controllers
         }
 
         // POST api/aluno/cadastrar
-        [HttpPost]
-        [Route("cadastrar")]
+                // POST api/aluno/cadastrar
+        [HttpPost("cadastrar")]
         public async Task<IActionResult> Cadastrar([FromBody] CadastrarAlunoModel model)
         {
-            try
+            if (string.IsNullOrWhiteSpace(model.Nome) || string.IsNullOrWhiteSpace(model.Email))
             {
-                var aluno = new Aluno
-                {
-                    Nome = model.Nome,
-                    Email = model.Email,
-                    DataCadastro = DateTime.Now
-                };
+                return BadRequest("Nome e E-mail são obrigatórios.");
+            }
 
-                await _alunoRepositorio.Adicionar(aluno);
-                return Ok(aluno);
-            }
-            catch (Exception ex)
+            // 1. Verifica se já existe um aluno com esse e-mail cadastrado
+            var alunos = await _alunoRepositorio.ListarTodos();
+            var alunoExistente = alunos.FirstOrDefault(a => a.Email.Trim().ToLower() == model.Email.Trim().ToLower());
+
+            if (alunoExistente != null)
             {
-                return BadRequest(ex.Message);
+                // Opção A: Bloqueia e avisa que o e-mail já está em uso!
+                return BadRequest("Este e-mail já está cadastrado no sistema.");
             }
+
+            // 2. Se não existe, cria o novo aluno
+            var aluno = new Aluno
+            {
+                Nome = model.Nome.Trim(),
+                Email = model.Email.Trim(),
+                DataCadastro = DateTime.Now
+            };
+
+            await _alunoRepositorio.Adicionar(aluno);
+            return Ok(aluno);
         }
 
         // GET api/aluno/listar
@@ -75,7 +87,7 @@ namespace Fluencia.Api.Controllers
             }
         }
 
-        
+
         // Endpoints Dapper        
 
         // PUT api/aluno/atualizar-email

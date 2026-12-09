@@ -9,5 +9,6 @@ namespace Fluencia.Repositorio.Interfaces
         Task<Resultado?> BuscarPorId(int id);
         Task<Resultado?> BuscarPorAluno(int alunoId);
         Task<List<Resultado>> ListarTodos();
+        Task<List<Resultado>> ListarPorAluno(int alunoId);
     }
 }

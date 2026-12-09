@@ -5,25 +5,7 @@
 }
 
 body {
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: Arial, Helvetica, sans-serif;
   background-color: #faf6f0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   color: #3b2a2a;
-}
-
-#root {
-  width: 100%;
-}
-
-/* Esconde botões de ação na hora de imprimir / salvar PDF */
-@media print {
-  body {
-    background-color: #fff;
-  }
-  .sem-impressao {
-    display: none !important;
-  }
 }

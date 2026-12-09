@@ -1,7 +1,7 @@
 # FL-002: Resumo de Conclusão
 
 **Demanda:** Certificado de Conclusão de Nível  
-**Período:** 15-16 de Janeiro de 2026  
+**Período:** 15-09 de Dezembro de 2026  
 **Status:** ✅ **COMPLETO E ENTREGUE**
 
 ---
@@ -185,7 +185,8 @@ Implementação de geração automática e profissional de certificados PDF para
 ---
 
 **Documento:** `00-resumo-etapa.md`  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ **COMPLETO**  
 **Aprovação:** ✅ **PRONTO PARA PRODUÇÃO**
+
 

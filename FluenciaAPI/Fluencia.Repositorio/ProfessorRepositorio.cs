@@ -22,7 +22,7 @@ namespace Fluencia.Repositorio
         {
             var total = await _contexto.Professores.CountAsync();
             int proximoNumero = total + 1;
-            // Formata sempre com 4 dígitos: 0001, 0002, 0003...
+            // Formata sempre com 4 dígitos
             return proximoNumero.ToString("D4");
         }
 

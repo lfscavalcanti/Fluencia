@@ -41,5 +41,13 @@ namespace Fluencia.Repositorio
                 .OrderByDescending(r => r.DataAvaliacao)
                 .ToListAsync();
         }
+
+        public async Task<List<Resultado>> ListarPorAluno(int alunoId)
+        {
+            return await _contexto.Resultados
+                .Where(r => r.AlunoId == alunoId)
+                .OrderByDescending(r => r.DataAvaliacao)
+                .ToListAsync();
+        }
     }
 }

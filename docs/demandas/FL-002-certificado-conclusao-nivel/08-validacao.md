@@ -1,6 +1,6 @@
 # FL-002: Validação - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO
 
 ---
@@ -160,6 +160,7 @@ Validação técnica após implementação da Etapa 7.
 
 **Documento:** `08-validacao.md`  
 **Status:** ✅ COMPLETO  
-**Data:** 16 de Janeiro de 2026
+**Data:** 09 de Dezembro de 2026
 
 **Próximo:** Etapa 9 (Review e Testes QA)
+

@@ -1,12 +1,13 @@
-Ôªø# FL-003: Review e Testes QA - Gest√£o de Quest√µes do Professor
+# FL-003: Review e Testes QA - Gest„o de Questıes do Professor
 
-**Status:** ‚è≥ AGUARDANDO VALIDA√á√ÉO
+**Status:** ? AGUARDANDO VALIDA«√O
 
 ---
 
-## üéØ Objetivo
+## ?? Objetivo
 
 Code review + testes dos 15 CAs.
 
-**Pr√≥ximo:** Etapa 10 (Entrega)
+**PrÛximo:** Etapa 10 (Entrega)
+
 

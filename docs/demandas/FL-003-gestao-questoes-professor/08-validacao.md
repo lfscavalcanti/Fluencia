@@ -1,12 +1,13 @@
-ï»¿# FL-003: ValidaÃ§Ã£o - GestÃ£o de QuestÃµes do Professor
+# FL-003: Validação - Gestão de Questões do Professor
 
-**Status:** â³ AGUARDANDO IMPLEMENTAÃ‡ÃƒO
+**Status:** ? AGUARDANDO IMPLEMENTAÇÃO
 
 ---
 
-## ğŸ¯ Objetivo
+## ?? Objetivo
 
-ValidaÃ§Ã£o tÃ©cnica apÃ³s Etapa 7 (ExecuÃ§Ã£o).
+Validação técnica após Etapa 7 (Execução).
 
-**PrÃ³ximo:** Etapa 9 (Review)
+**Próximo:** Etapa 9 (Review)
+
 

@@ -1,6 +1,6 @@
 # FL-003: Entendimento - Gestão de Questões do Professor
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ⏳ AGUARDANDO DECISÕES DE NEGÓCIO
 
 ---
@@ -182,4 +182,5 @@ Com base em FL-001 + FL-002 + padrões do projeto:
 **Documento:** `01-entendimento.md`  
 **Status:** ⏳ AGUARDANDO DECISÕES  
 **Próximo:** PM responde + Etapa 2
+
 
