@@ -1,6 +1,6 @@
 # FL-002: Análise de Impacto - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 5 - Tech Lead)
 
 ---
@@ -371,7 +371,8 @@ Lista exibida com botões [Visualizar] [Baixar] [Reemitir]
 
 **Documento:** `05-analise-de-impacto.md`  
 **Versão:** 1.0  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 5)
 
 **Próximo:** Etapa 6 (Plano - Tech Lead)
+

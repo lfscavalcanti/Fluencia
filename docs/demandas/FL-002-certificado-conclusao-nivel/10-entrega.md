@@ -1,6 +1,6 @@
 # FL-002: Entrega - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO
 
 ---
@@ -266,7 +266,7 @@ const certs = await listarCertificados(alunoId);
 
 ## 📝 Notas de Release
 
-### v1.0.0 (16 de Janeiro de 2026)
+### v1.0.0 (09 de Dezembro de 2026)
 
 **Nova Funcionalidade:**
 - Geração automática de certificados PDF para alunos que atingem 80%+ em provas
@@ -359,8 +359,9 @@ const certs = await listarCertificados(alunoId);
 
 **Documento:** `10-entrega.md`  
 **Status:** ✅ COMPLETO  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Aprovado:** ✅ PRONTO PARA DEPLOY
 
 **Próximo:** Deployment em Staging/Produção
+
 

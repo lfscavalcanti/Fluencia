@@ -1,6 +1,6 @@
 # FL-002: Entendimento - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ⏳ EM PROGRESSO (Etapa 1 - PO)
 
 ---
@@ -267,7 +267,7 @@ Sistema deve permitir:
 │          [NÍVEL CEFR]                │
 │                                      │
 │  Código: FL-2026-B1-001234           │
-│  Data: 10 de Janeiro de 2026         │
+│  Data: 10 de Dezembro de 2026         │
 │                                      │
 │  _____________                       │
 │  Assinatura Digital                  │
@@ -314,7 +314,7 @@ Sistema deve permitir:
 | **Prioridade** | Alta (após FL-001 completo) |
 | **Tempo Implementação** | 2-3 dias (3-4 horas/dia Tech Lead) |
 | **Tempo Testes** | 1 dia |
-| **Data Target** | 20 de Janeiro de 2026 |
+| **Data Target** | 20 de Dezembro de 2026 |
 
 **Tipo:** ⚠️ **HIPÓTESE** (timeline precisa validar com PM)
 
@@ -464,8 +464,9 @@ Futuro: Cobrar por certificado físico/assinado?
 
 **Documento:** `01-entendimento.md`  
 **Versão:** 1.0  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 1)
 
 **Autor:** PO (Kiro)  
 **Próximo:** Etapa 2 (História Rica - após validações PM)
+

@@ -1,6 +1,6 @@
 # FL-002: Critérios de Aceite - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 3 - PO)
 
 ---
@@ -221,7 +221,7 @@ QUANDO: Certificado é gerado
 ENTÃO: PDF deve incluir:
   - Nome: "JOÃO SILVA" (do aluno)
   - Nível: "B1" (nível CEFR)
-  - Data Conclusão: "10 de Janeiro de 2026"
+  - Data Conclusão: "10 de Dezembro de 2026"
   - Código: "FL-2026-B1-XXXXX" (único)
   - Hora Assinatura: "10/01/2026 às HH:MM:SS"
 E: Nenhum dado deve estar em branco ou "N/A"
@@ -233,7 +233,7 @@ E: Dados devem ser formatados em pt-BR (português Brasil)
 Certificado João:
   Esperado: "JOÃO SILVA"
   Esperado: "NÍVEL B1"
-  Esperado: "10 de Janeiro de 2026"
+  Esperado: "10 de Dezembro de 2026"
   Esperado: "FL-2026-B1-00042"
 ```
 
@@ -497,8 +497,9 @@ Performance:
 
 **Documento:** `03-criterios-de-aceite.md`  
 **Versão:** 1.0  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 3)
 
 **Autor:** PO (Kiro)  
 **Próximo:** Etapa 4 (Exploração Repositório - Tech Lead)
+

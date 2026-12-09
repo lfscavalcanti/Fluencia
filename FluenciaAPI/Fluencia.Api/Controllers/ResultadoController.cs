@@ -41,23 +41,15 @@ namespace Fluencia.Api.Controllers
         }
 
         // GET api/resultado/aluno/{alunoId} - Busca resultado mais recente do aluno
-        [HttpGet]
-        [Route("aluno/{alunoId}")]
+        [HttpGet("aluno/{alunoId}")]
         public async Task<IActionResult> ObterPorAluno(int alunoId)
         {
-            try
+            var resultados = await _resultadoRepositorio.ListarPorAluno(alunoId);
+            if (resultados == null || !resultados.Any())
             {
-                var resultado = await _resultadoRepositorio.BuscarPorAluno(alunoId);
-                if (resultado == null)
-                    return NotFound("Nenhum resultado encontrado para este aluno.");
-
-                var aluno = await _alunoRepositorio.BuscarPorId(alunoId);
-                return Ok(FormatarResultado(resultado, aluno?.Nome ?? "Aluno"));
+                return NotFound("Nenhum resultado encontrado para este aluno.");
             }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            return Ok(resultados);
         }
 
         // GET api/resultado/listar - Listagem geral para o professor

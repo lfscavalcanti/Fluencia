@@ -1,121 +1,99 @@
-.card_prova {
-  max-width: 650px;
+.card {
+  max-width: 620px;
   margin: 40px auto;
-  padding: 35px;
+  padding: 30px;
   background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(74, 21, 37, 0.06);
-  border: 1px solid #f0e6dc;
+  border-radius: 12px;
+  border: 1px solid #ede3d8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .cabecalho {
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;
-  font-size: 14px;
-  color: #6b4d4d;
-  font-family: Arial, sans-serif;
-  border-bottom: 1px solid #f5ede6;
-  padding-bottom: 12px;
+  font-size: 13px;
+  color: #666666;
+  border-bottom: 1px solid #f0e6dc;
+  padding-bottom: 10px;
 }
 
-.caixa_questao {
-  margin-bottom: 25px;
-}
-
-.subtitulo {
+.topico {
   display: inline-block;
   background-color: #581c2b;
   color: #ffffff;
   padding: 3px 8px;
-  border-radius: 12px;
+  border-radius: 10px;
   font-size: 11px;
-  font-family: Arial, sans-serif;
   font-weight: bold;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .enunciado {
-  font-size: 20px;
-  font-weight: normal;
+  font-size: 18px;
   color: #2b1810;
+  margin-bottom: 25px;
   line-height: 1.4;
 }
 
 .lista_opcoes {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
-  font-family: Arial, sans-serif;
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
 .item_opcao {
   display: flex;
   align-items: center;
-  padding: 14px 18px;
-  border: 1px solid #e5d9ce;
-  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
   cursor: pointer;
   background-color: #ffffff;
-  transition: all 0.2s ease;
-  font-size: 15px;
-  color: #4a3838;
+  font-size: 14px;
 }
 
 .item_opcao:hover {
-  background-color: #faf6f2;
+  background-color: #faf6f0;
 }
 
-.item_opcao_selecionada {
-  border-color: #581c2b !important;
-  background-color: #f7eff1 !important;
+.item_selecionado {
+  border-color: #581c2b;
+  background-color: #f7eff1;
   font-weight: bold;
 }
 
-/* O destaque especial da opção E ("Não sei responder") */
-.item_opcao_e {
-  background-color: #fff9f0 !important;
-  border-color: #fde2c2 !important;
-  color: #9a3412 !important;
-}
-
-.item_opcao_e:hover {
-  background-color: #fff2e0 !important;
+.opcao_e {
+  background-color: #fff9f0;
+  border-color: #fed7aa;
+  color: #9a3412;
 }
 
 .item_opcao input {
-  margin-right: 12px;
+  margin-right: 10px;
   accent-color: #581c2b;
-  width: 16px;
-  height: 16px;
 }
 
-.botao_acao {
+.botao {
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   background-color: #581c2b;
   color: #ffffff;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
+  font-size: 15px;
   font-weight: bold;
-  transition: opacity 0.2s;
 }
 
-.botao_acao:hover {
+.botao:hover {
   opacity: 0.9;
 }
 
-.status_mensagem {
+.status {
   text-align: center;
-  margin-top: 80px;
-  font-size: 16px;
-  color: #6b4d4d;
-}
-
-.erro_mensagem {
-  color: #b91c1c;
+  margin-top: 50px;
+  font-size: 15px;
+  color: #581c2b;
 }

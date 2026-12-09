@@ -1,6 +1,6 @@
 # FL-002: História Rica - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 2 - PO)
 
 ---
@@ -240,7 +240,7 @@ Layout do Certificado PDF:
 │  De acordo com o quadro europeu de referência      │
 │  para as línguas (CEFR)                            │
 │                                                     │
-│  Data de Conclusão: 10 de Janeiro de 2026          │
+│  Data de Conclusão: 10 de Dezembro de 2026          │
 │                                                     │
 │  Código: FL-2026-B1-00042                          │
 │                                                     │
@@ -285,21 +285,21 @@ Layout do Certificado PDF:
 │                                                 │
 │ ┌─────────────────────────────────────────────┐ │
 │ │ ✅ Nível A1                                 │ │
-│ │    Concluído em: 05 de Janeiro de 2026      │ │
+│ │    Concluído em: 05 de Dezembro de 2026      │ │
 │ │                                              │ │
 │ │    [Visualizar] [Baixar PDF] [Compartilhar] │ │
 │ └─────────────────────────────────────────────┘ │
 │                                                 │
 │ ┌─────────────────────────────────────────────┐ │
 │ │ ✅ Nível A2                                 │ │
-│ │    Concluído em: 08 de Janeiro de 2026      │ │
+│ │    Concluído em: 08 de Dezembro de 2026      │ │
 │ │                                              │ │
 │ │    [Visualizar] [Baixar PDF] [Compartilhar] │ │
 │ └─────────────────────────────────────────────┘ │
 │                                                 │
 │ ┌─────────────────────────────────────────────┐ │
 │ │ ✅ Nível B1                                 │ │
-│ │    Concluído em: 10 de Janeiro de 2026      │ │
+│ │    Concluído em: 10 de Dezembro de 2026      │ │
 │ │                                              │ │
 │ │    [Visualizar] [Baixar PDF] [Compartilhar] │ │
 │ └─────────────────────────────────────────────┘ │
@@ -449,8 +449,9 @@ Integração:
 
 **Documento:** `02-historia-rica.md`  
 **Versão:** 1.0  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO (Etapa 2)
 
 **Autor:** PO (Kiro)  
 **Próximo:** Etapa 3 (Critérios de Aceite - PO)
+

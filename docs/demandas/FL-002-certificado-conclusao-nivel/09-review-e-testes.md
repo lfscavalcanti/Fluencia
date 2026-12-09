@@ -1,6 +1,6 @@
 # FL-002: Review e Testes QA - Certificado de Conclusão de Nível
 
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Status:** ✅ COMPLETO
 
 ---
@@ -168,7 +168,7 @@ Ordem de Registro | Repositórios antes de Serviços | ✅
 | Arquivo é PDF válido | Bytes começam com `%PDF-1.4` | ✅ iTextSharp |
 | Contém nome do aluno | "João Silva" exibido no PDF | ✅ PDFService |
 | Contém nível | "B1" em tamanho grande (título) | ✅ |
-| Contém data | "16/01/2026" formatada | ✅ |
+| Contém data | "09/12/2026" formatada | ✅ |
 | Design profissional | Gradiente + cores + fonte serif | ✅ |
 | Tamanho razoável | ~60KB | ✅ Performance |
 
@@ -250,7 +250,8 @@ Ordem de Registro | Repositórios antes de Serviços | ✅
 
 **Documento:** `09-review-e-testes.md`  
 **Status:** ✅ COMPLETO  
-**Data:** 16 de Janeiro de 2026  
+**Data:** 09 de Dezembro de 2026  
 **Aprovado:** ✅ PASS - Pronto para Entrega
 
 **Próximo:** Etapa 10 (Entrega)
+
