@@ -1,99 +1,447 @@
-.card {
-  max-width: 620px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #ede3d8;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+/* ✨ FL-004: Estilos para componentes de Prova (Diagnóstico + Progressão) */
+
+.container {
+  background-color: var(--color-neutral);
+  padding: 32px;
+  border-radius: 8px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.cabecalho {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: #666666;
-  border-bottom: 1px solid #f0e6dc;
-  padding-bottom: 10px;
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 24px;
 }
 
-.topico {
-  display: inline-block;
-  background-color: #581c2b;
-  color: #ffffff;
-  padding: 3px 8px;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: bold;
-  margin-bottom: 10px;
+.header h2 {
+  color: var(--color-primary);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--color-text-dark);
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.info {
+  color: var(--color-text-light);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Progress Bar */
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-neutral-dark);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+/* Questão Box */
+.questaoBox {
+  background-color: var(--color-neutral-light);
+  padding: 28px;
+  border-radius: 8px;
+  border-left: 6px solid var(--color-primary);
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.questaoNumero {
+  color: var(--color-primary);
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .enunciado {
+  color: var(--color-text-dark);
   font-size: 18px;
-  color: #2b1810;
-  margin-bottom: 25px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+/* Opções */
+.opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background-color: var(--color-neutral);
+  border: 2px solid var(--color-neutral-dark);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.opcao:hover {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-primary);
+}
+
+.opcao input[type="radio"] {
+  margin-right: 12px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.opcaoLabel {
+  flex: 1;
+  color: var(--color-text-dark);
+  font-size: 14px;
   line-height: 1.4;
 }
 
-.lista_opcoes {
+/* Navegação */
+.navegacao {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 25px;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
 }
 
-.item_opcao {
-  display: flex;
-  align-items: center;
-  padding: 12px 15px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  cursor: pointer;
-  background-color: #ffffff;
-  font-size: 14px;
-}
-
-.item_opcao:hover {
-  background-color: #faf6f0;
-}
-
-.item_selecionado {
-  border-color: #581c2b;
-  background-color: #f7eff1;
-  font-weight: bold;
-}
-
-.opcao_e {
-  background-color: #fff9f0;
-  border-color: #fed7aa;
-  color: #9a3412;
-}
-
-.item_opcao input {
-  margin-right: 10px;
-  accent-color: #581c2b;
-}
-
-.botao {
-  width: 100%;
-  padding: 12px;
-  background-color: #581c2b;
-  color: #ffffff;
+.btnPrimario {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 12px 24px;
   border: none;
   border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
+  transition: all 0.2s ease;
+  min-width: 140px;
 }
 
-.botao:hover {
-  opacity: 0.9;
+.btnPrimario:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.status {
+.btnPrimario:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btnSecundario {
+  background-color: var(--color-neutral-dark);
+  color: var(--color-primary);
+  padding: 12px 24px;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 140px;
+}
+
+.btnSecundario:hover:not(:disabled) {
+  background-color: var(--color-primary-light);
+  color: white;
+}
+
+.btnSecundario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dica */
+.dica {
   text-align: center;
-  margin-top: 50px;
-  font-size: 15px;
-  color: #581c2b;
+  color: var(--color-text-light);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text-light);
+  font-size: 18px;
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-error);
+  font-size: 18px;
+  background-color: var(--color-error-light);
+  border-radius: 8px;
+}
+
+/* Resultado */
+.resultadoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.resultadoBox {
+  background-color: var(--color-neutral-light);
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 600px;
+  box-shadow: var(--shadow-lg);
+}
+
+.sucesso {
+  color: var(--color-success);
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.alerta {
+  color: var(--color-warning);
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.mensagemSucesso {
+  color: var(--color-success);
+  font-size: 18px;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.mensagemAlerta {
+  color: var(--color-warning);
+  font-size: 18px;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.percentualBox {
+  background-color: var(--color-neutral);
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.percentual {
+  font-size: 56px;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.acertos {
+  color: var(--color-text-light);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.nivelBox,
+.avancoBox,
+.continuarBox {
+  background-color: var(--color-accent-light);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.nivelBox h3,
+.avancoBox h3,
+.continuarBox h3 {
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.nivelBox p,
+.avancoBox p,
+.continuarBox p {
+  color: var(--color-text-dark);
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.certificado {
+  color: var(--color-success);
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.encorajamento {
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+/* Ações */
+.acoes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Indicador Nível */
+.indicadorContainer {
+  margin-bottom: 24px;
+}
+
+.indicador {
+  background: linear-gradient(135deg, var(--color-neutral-light) 0%, var(--color-accent-light) 100%);
+  border-left: 6px solid var(--color-primary);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.nivelPrincipal {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.nivelPrincipal h3 {
+  color: var(--color-primary);
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.nivelBadge {
+  background-color: var(--color-primary);
+  color: white;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.certificados {
+  margin-top: 16px;
+}
+
+.certificados h4 {
+  color: var(--color-primary);
+  font-size: 12px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.listaCertificados {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.certificadoBadge {
+  background-color: var(--color-success);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mensagem {
+  color: var(--color-text-light);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .questaoBox {
+    padding: 16px;
+  }
+
+  .enunciado {
+    font-size: 16px;
+  }
+
+  .btnPrimario,
+  .btnSecundario {
+    min-width: 100px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .resultadoBox {
+    padding: 24px;
+  }
+
+  .percentual {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .questaoNumero,
+  .enunciado {
+    font-size: 14px;
+  }
+
+  .opcaoLabel {
+    font-size: 12px;
+  }
+
+  .navegacao {
+    flex-direction: column;
+  }
+
+  .btnPrimario,
+  .btnSecundario {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .percentual {
+    font-size: 36px;
+  }
+
+  .nivelBadge {
+    font-size: 20px;
+  }
 }
