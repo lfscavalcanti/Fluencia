@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import './styles/colors.css';
 import CadastroAluno from './paginas/CadastroAluno/CadastroAluno.jsx';
 import Prova from './paginas/Prova/Prova.jsx';
 import Resultado from './paginas/Resultado/Resultado.jsx';
 import PainelProfessor from './paginas/PainelProfessor/PainelProfessor.jsx';
 import PaginaHistorico from './paginas/Historico/Historico.jsx';
 import PaginaMeusCertificados from './paginas/MeusCertificados/MeusCertificados.jsx';
+import Logo from './components/Logo/Logo.jsx';
 import alunoService from './services/aluno.js';
 
 function App() {
@@ -53,6 +55,7 @@ function App() {
   return (
     <div>
       <header style={{ textAlign: 'center', padding: '25px 10px 10px 10px' }}>
+        <Logo />
         <h1 style={{ fontFamily: 'Georgia, serif', color: '#4a1525', letterSpacing: '2px', margin: '0 0 4px 0' }}>
           ART MANHA
         </h1>

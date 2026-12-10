@@ -1,8 +1,9 @@
 using FluenciaAPI.Dominio;
 using Fluencia.Repositorio;
 using Fluencia.Repositorio.Interfaces;
+using Fluencia.Servicos.Interfaces;
 
-namespace FluenciaAPI.Servicos
+namespace Fluencia.Servicos
 {
     /// <summary>
     /// ✨ FL-004: Implementação de Prova com lógica de Diagnóstico e Progressão

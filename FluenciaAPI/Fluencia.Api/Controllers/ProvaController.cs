@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using FluenciaAPI.Servicos;
+using Fluencia.Servicos.Interfaces;
 using FluenciaAPI.Api.Models;
 
 namespace FluenciaAPI.Api.Controllers

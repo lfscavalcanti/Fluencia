@@ -1,0 +1,17 @@
+.logoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.logoPlaceholder {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--art-marrom, #7A2F2F);
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  background-color: rgba(245, 230, 211, 0.3);
+  border-radius: 8px;
+}
+

@@ -31,6 +31,7 @@ builder.Services.AddScoped<IExtracaoService, ExtracaoService>();
 builder.Services.AddScoped<PDFService>();
 builder.Services.AddScoped<ICertificadoService, CertificadoService>();
 builder.Services.AddScoped<IQuestaoService, QuestaoService>();
+builder.Services.AddScoped<IProvaService, ProvaService>();
 
 // 5. Configuração de CORS para o React
 builder.Services.AddCors(options =>

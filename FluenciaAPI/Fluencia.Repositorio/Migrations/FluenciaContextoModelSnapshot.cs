@@ -63,10 +63,23 @@ namespace Fluencia.Repositorio.Migrations
                     b.Property<DateTime>("DataCadastro")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DataDiagnostico")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("JaFezDiagnostico")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("NivelAtual")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NivelDiagnostico")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nome")
                         .IsRequired()
@@ -250,6 +263,9 @@ namespace Fluencia.Repositorio.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Percentual")
+                        .HasColumnType("int");
 
                     b.Property<string>("PlanoEstudos")
                         .IsRequired()
