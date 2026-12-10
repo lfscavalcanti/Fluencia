@@ -1,0 +1,32 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.logoImage {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+
+.logoImage:hover {
+  opacity: 1;
+}
+
+/* Mobile responsivo */
+@media (max-width: 768px) {
+  .logoImage {
+    height: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoImage {
+    height: 40px;
+  }
+}
