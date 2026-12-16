@@ -8,8 +8,8 @@ export default {
     });
   },
 
-  listarAlunos() {
-    return HttpClient.get('/api/Aluno/listar');
+  buscarPorEmail(email) {
+    return HttpClient.get('/api/Aluno/buscar-por-email', { params: { email } });
   },
 
   obterResultados(alunoId) {

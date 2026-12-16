@@ -2,7 +2,7 @@
 
 ---
 
-## 📋 Critérios de Aceite (22 CAs)
+## Critérios de Aceite (22 CAs)
 
 ### FLUXO DE NÍVEIS (8 CAs)
 
@@ -19,7 +19,7 @@ E todas aleatórias
 ```gherkin
 Dado aluno fez prova diagnóstica
 Quando clica "Enviar"
-Então resultado mostra 1 nível: "Seu nível é A1" ✅
+Então resultado mostra 1 nível: "Seu nível é A1"
 E campo Aluno.NivelDiagnostico = "A1"
 E campo Aluno.NivelAtual = "A1"
 E campo Aluno.JaFezDiagnostico = true
@@ -38,7 +38,7 @@ E não aparecem questões A2, B1, etc
 Dado Aluno em prova A1 com 20 questões
 Quando resultado = 85%
 Então Aluno.NivelAtual muda A1 → A2
-E apareça mensagem "🎉 Parabéns! Certificado A1 conquistado"
+E apareça mensagem "Parabéns! Certificado A1 conquistado"
 E botão "Avançar para A2"
 ```
 
@@ -47,8 +47,9 @@ E botão "Avançar para A2"
 Dado Aluno em prova A1 com 20 questões
 Quando resultado = 75%
 Então Aluno.NivelAtual continua = "A1"
-E apareça mensagem "⚠️ Continue em A1"
+E apareça mensagem "Continue em A1"
 E botão "Tentar Novamente em A1"
+E opção E ("Não sei responder") tem destaque visual bege/âmbar
 E sem certificado
 ```
 
@@ -61,7 +62,7 @@ Então Certificado criado com:
   - Nível: A1
   - Data: Hoje
   - PDFBytes gerado via iTextSharp
-E botão "[📥 Download Certificado A1]"
+E botão "Download Certificado A1"
 ```
 
 **CA-04-007: Painel Exibe Nível Atual**
@@ -69,7 +70,7 @@ E botão "[📥 Download Certificado A1]"
 Dado Aluno.NivelAtual = "B1"
 Quando entra no painel
 Então vê:
-  - "NÍVEL ATUAL: 🎵 B1"
+  - "NÍVEL ATUAL: B1"
   - "Certificados: 2 (A1, A2)"
   - Botões para "Prova B1" e "Avançar B1→B2"
 ```
@@ -80,8 +81,8 @@ Dado Aluno fez provas em A1, A2, B1
 Quando clica "Histórico"
 Então vê:
   - Prova A1: 72% (Diagnóstico)
-  - Prova A1: 85% ✅ Avançou
-  - Prova A2: 90% ✅ Avançou
+  - Prova A1: 85% - Avançou
+  - Prova A2: 90% - Avançou
   - Prova B1: 78% (Pendente)
 ```
 
@@ -96,16 +97,17 @@ Quando carrega
 Então vê logo ART MANHA:
   - Localização: canto superior esquerdo
   - Tamanho: 60x60px (responsivo)
-  - Com texto "SINAIS DE CANTO"
+  - Subtítulo "Escola de Música e Idiomas"
+  - Sem o descritor "SINAIS DE CANTO"
   - Clicável (volta home)
 ```
 
-**CA-04-010: Paleta Marrom #7A2F2F**
+**CA-04-010: Paleta Primária Marrom #7A2F2F**
 ```gherkin
 Dado paleta de cores
 Quando usuário vê:
   - Botões primários: fundo marrom #7A2F2F
-  - Títulos principais: marrom
+  - Títulos principais: preto #333333 (conforme decisão de negócio e CA-04-015)
   - Tab ativa: linha marrom
   - Hover: marrom escuro -10%
 ```
@@ -134,20 +136,21 @@ Então:
 ```gherkin
 Dado elementos visuais
 Quando usuário vê:
-  - Nível: "🎵 A1 🎵"
-  - Botões: "[🎵 Começar]"
-  - Certificado: "🏆 A1"
-  - Sem saturaçãão (máx 5 por tela)
+  - Nível com ícone `Music` e rótulo textual "A1"
+  - Botões com componente SVG e rótulo textual "Começar"
+  - Certificado com ícone `Award` e nível visível
+  - Componentes SVG de `lucide-react`, sem caracteres pictográficos
+  - Ícones decorativos não substituem rótulos acessíveis
+  - Sem saturação (máx. 5 por tela)
 ```
 
-**CA-04-014: Pautas Musicais (Background Decorativo)**
+**CA-04-014: Fundo sem Elementos Decorativos (revisado)**
 ```gherkin
 Dado background da página
 Quando renderiza
 Então:
-  - Pautas musicais sutil (opacity 5-10%)
-  - Sem interferir leitura
-  - Visible em desktop, suave mobile
+  - Não exibe pautas nem linhas decorativas cruzando o conteúdo
+  - Mantém o fundo limpo e a leitura sem interferências
 ```
 
 **CA-04-015: Tipografia Consistente**
@@ -249,28 +252,29 @@ Então exibe ProvaProgressao (20 Q do nível)
 Dado IndicadorNivel component
 Quando renderiza
 Então mostra:
-  - "🎵 NÍVEL ATUAL: A1"
+  - "NÍVEL ATUAL: A1"
   - Badges com certificados conquistados
   - Botão claro para próximo nível
+  - Ícones SVG mapeados, sem emojis nos textos
   - Sem confusão visual
 ```
 
 ---
 
-## 📊 Resumo dos CAs
+## Resumo dos CAs
 
 | Categoria | CAs | Status |
 |-----------|-----|--------|
-| Fluxo de Níveis | 8 | ⏳ |
-| Identidade Visual | 8 | ⏳ |
-| Backend Entidades | 4 | ⏳ |
-| Frontend Componentes | 2 | ⏳ |
-| **TOTAL** | **22** | ⏳ |
+| Fluxo de Níveis | 8 | Pendente |
+| Identidade Visual | 8 | Pendente |
+| Backend Entidades | 4 | Pendente |
+| Frontend Componentes | 2 | Pendente |
+| **TOTAL** | **22** | Pendente |
 
 ---
 
 **Documento:** 03-criterios-de-aceite.md (FL-004)  
-**Status:** ✅ COMPLETO
+**Status:** COMPLETO
 
 **Total de CAs para FL-004:** 22  
 **CAs Acumuladas (FL-001+002+003+004):** 53 + 22 = **75 CAs**

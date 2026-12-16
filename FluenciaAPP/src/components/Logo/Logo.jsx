@@ -1,12 +1,16 @@
+import { Music } from 'lucide-react';
 import styles from './Logo.module.css';
 
 export default function Logo() {
   return (
-    <div className={styles.logoContainer}>
-      {/* ✨ FL-004: TODO - Importar logo PNG de ART MANHA (marrom #7A2F2F + piano/music notes) */}
-      <div className={styles.logoPlaceholder}>
-        🎼 ART MANHA 🎼
-      </div>
-    </div>
+    <a className={styles.logoLink} href="/" aria-label="ART MANHA — voltar ao início">
+      <span className={styles.logoMark}>
+        <Music size={28} aria-hidden="true" />
+      </span>
+      <span className={styles.logoText}>
+        <span className={styles.brandName}>ART MANHA</span>
+        <span className={styles.brandTagline}>Escola de Música e Idiomas</span>
+      </span>
+    </a>
   );
 }

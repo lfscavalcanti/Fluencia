@@ -1,0 +1,63 @@
+@baseUrl = https://localhost:7001
+@csrfToken = COPIE_O_REQUEST_TOKEN_DA_RESPOSTA
+@codigoProfessor = DEFINA_O_CODIGO
+@senhaProfessor = DEFINA_A_SENHA
+@novaSenha = DEFINA_4_DIGITOS
+@professorId = DEFINA_O_ID
+@alunoId = DEFINA_O_ID
+
+### Obter token antifalsificação; copie requestToken para @csrfToken.
+GET {{baseUrl}}/api/Professor/csrf-token
+
+### Sem sessão autenticada, esta rota deve retornar 401.
+GET {{baseUrl}}/api/Aluno/listar
+
+### Login; mantenha os cookies desta sessão do REST Client.
+POST {{baseUrl}}/api/Professor/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfToken}}
+
+{
+  "codigo": "{{codigoProfessor}}",
+  "senha": "{{senhaProfessor}}"
+}
+
+### Após o login, obtenha requestToken e atualize @csrfToken para a sessão autenticada.
+GET {{baseUrl}}/api/Professor/csrf-token
+
+### Trocar a senha inicial antes de acessar o painel.
+PUT {{baseUrl}}/api/Professor/alterar-senha
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfToken}}
+
+{
+  "novaSenha": "{{novaSenha}}"
+}
+
+### Após a troca de senha, obtenha requestToken e atualize @csrfToken para a sessão atualizada.
+GET {{baseUrl}}/api/Professor/csrf-token
+
+### Listar alunos (exige sessão de professor autenticada).
+GET {{baseUrl}}/api/Aluno/listar
+
+### Buscar um aluno pelo e-mail (fluxo público do aluno).
+GET {{baseUrl}}/api/Aluno/buscar-por-email?email=aluno%40example.invalid
+
+### Listar questões do professor autenticado.
+GET {{baseUrl}}/api/Questao/professor/{{professorId}}
+
+### Um ID de outro professor deve retornar 403 Forbidden.
+GET {{baseUrl}}/api/Questao/professor/999999
+
+### Consultar resultados no painel do professor.
+GET {{baseUrl}}/api/Resultado/professor/aluno/{{alunoId}}
+
+### Encerrar a sessão.
+POST {{baseUrl}}/api/Professor/logout
+X-XSRF-TOKEN: {{csrfToken}}
+
+### Após o logout, obtenha requestToken e atualize @csrfToken para a identidade anônima.
+GET {{baseUrl}}/api/Professor/csrf-token
+
+### Após o logout, a rota protegida deve retornar 401.
+GET {{baseUrl}}/api/Aluno/listar

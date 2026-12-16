@@ -72,7 +72,7 @@ export const testCompararNiveis = () => {
     if (idxAtual < idxAnterior) resultado = 'Piorou';
     if (idxAtual === idxAnterior) resultado = 'Manteve';
 
-    const status = resultado === caso.esperado ? '✅' : '❌';
+    const status = resultado === caso.esperado ? 'PASSOU' : 'FALHOU';
     console.log(`${status} ${caso.nome}: ${resultado}`);
   });
 };

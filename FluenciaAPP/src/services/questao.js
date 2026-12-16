@@ -30,9 +30,9 @@ export const editar = async (id, questao) => {
   }
 };
 
-export const deletar = async (id, professorId) => {
+export const deletar = async (id) => {
   try {
-    const response = await HttpClient.delete(`/api/questao/${id}?professorId=${professorId}`);
+    const response = await HttpClient.delete(`/api/questao/${id}`);
     return response.data;
   } catch (error) {
     console.error('Erro ao deletar questão:', error);

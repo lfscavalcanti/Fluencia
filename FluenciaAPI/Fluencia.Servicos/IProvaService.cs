@@ -3,7 +3,7 @@ using FluenciaAPI.Dominio;
 namespace Fluencia.Servicos.Interfaces
 {
     /// <summary>
-    /// ✨ FL-004: Serviço de Prova com lógica de Diagnóstico e Progressão
+    /// FL-004: Serviço de Prova com lógica de Diagnóstico e Progressão
     /// </summary>
     public interface IProvaService
     {
@@ -27,6 +27,6 @@ namespace Fluencia.Servicos.Interfaces
         /// - Se progressão + 80%+: avança nível + gera certificado
         /// - Se progressão + <80%: mantém nível
         /// </summary>
-        Task<Resultado> FinalizarProva(int provaId, List<int> respostaIds, CancellationToken cancellationToken = default);
+        Task<Resultado> FinalizarProva(int provaId, Dictionary<int, char> respostas, CancellationToken cancellationToken = default);
     }
 }

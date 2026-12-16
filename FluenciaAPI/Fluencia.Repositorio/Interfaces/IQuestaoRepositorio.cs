@@ -14,7 +14,7 @@ namespace Fluencia.Repositorio.Interfaces
         Task Remover(int id);
         
         /// <summary>
-        /// ✨ FL-004: Buscar questões por nível (para diagnóstico e progressão)
+        /// FL-004: Buscar questões por nível (para diagnóstico e progressão)
         /// </summary>
         Task<List<Questao>> BuscarPorNivel(string nivel, int quantidade, CancellationToken cancellationToken = default);
     }

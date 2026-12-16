@@ -29,7 +29,6 @@ namespace Fluencia.Repositorio
         public async Task<Professor> CadastrarAsync(Professor professor)
         {
             professor.Codigo = await ObterProximoCodigoAsync();
-            professor.Senha = "1111"; // Senha padrão inicial
             professor.PrimeiroAcesso = true;
 
             await _contexto.Professores.AddAsync(professor);
@@ -51,6 +50,16 @@ namespace Fluencia.Repositorio
 
             await _contexto.SaveChangesAsync();
             return true;
+        }
+
+        public async Task AtualizarSenhaHashAsync(int id, string senhaHash)
+        {
+            var professor = await _contexto.Professores.FindAsync(id);
+            if (professor == null)
+                throw new InvalidOperationException("Professor não encontrado.");
+
+            professor.Senha = senhaHash;
+            await _contexto.SaveChangesAsync();
         }
     }
 }

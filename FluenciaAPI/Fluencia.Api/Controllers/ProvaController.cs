@@ -1,16 +1,15 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Fluencia.Servicos.Interfaces;
+using FluenciaAPI.Dominio;
 using FluenciaAPI.Api.Models;
 
 namespace FluenciaAPI.Api.Controllers
 {
     /// <summary>
-    /// ✨ FL-004: Controller de Prova com Diagnóstico e Progressão
+    /// FL-004: Controller de Prova com Diagnóstico e Progressão
     /// </summary>
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
     public class ProvaController : ControllerBase
     {
         private readonly IProvaService _provaService;
@@ -29,13 +28,12 @@ namespace FluenciaAPI.Api.Controllers
         {
             try
             {
-                // ⚠️ TODO: Extrair alunoId do JWT token
-                var alunoId = int.Parse(User.FindFirst("alunoId")?.Value ?? "0");
+                var alunoId = int.Parse(Request.Query["alunoId"].FirstOrDefault() ?? "0");
                 if (alunoId <= 0)
                     return Unauthorized("Aluno não identificado");
 
                 var prova = await _provaService.CriarProvaDiagnostica(alunoId, cancellationToken);
-                return Ok(prova);
+                return Ok(MapearProva(prova));
             }
             catch (InvalidOperationException ex)
             {
@@ -56,12 +54,12 @@ namespace FluenciaAPI.Api.Controllers
         {
             try
             {
-                var alunoId = int.Parse(User.FindFirst("alunoId")?.Value ?? "0");
+                var alunoId = int.Parse(Request.Query["alunoId"].FirstOrDefault() ?? "0");
                 if (alunoId <= 0)
                     return Unauthorized("Aluno não identificado");
 
                 var prova = await _provaService.CriarProvaProgressao(alunoId, cancellationToken);
-                return Ok(prova);
+                return Ok(MapearProva(prova));
             }
             catch (InvalidOperationException ex)
             {
@@ -82,16 +80,47 @@ namespace FluenciaAPI.Api.Controllers
         {
             try
             {
-                if (model?.RespostaIds == null || model.RespostaIds.Count == 0)
+                if (model?.Respostas == null || model.Respostas.Count == 0)
                     return BadRequest(new { erro = "Nenhuma resposta fornecida" });
 
-                var resultado = await _provaService.FinalizarProva(provaId, model.RespostaIds, cancellationToken);
+                var respostas = model.Respostas.ToDictionary(
+                    r => r.QuestaoId,
+                    r => char.ToUpperInvariant(r.OpcaoEscolhida));
+                var resultado = await _provaService.FinalizarProva(provaId, respostas, cancellationToken);
                 return Ok(resultado);
             }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { erro = ex.Message });
             }
+        }
+
+        private static ProvaResponseModel MapearProva(Prova prova)
+        {
+            return new ProvaResponseModel
+            {
+                Id = prova.Id,
+                AlunoId = prova.AlunoId,
+                TipoProva = prova.TipoProva,
+                NivelProva = prova.NivelProva,
+                DataCriacao = prova.DataCriacao,
+                DataFinalizacao = prova.DataFinalizacao,
+                QuantidadeQuestoes = prova.QuantidadeQuestoes,
+                Questoes = (prova.Questoes ?? Array.Empty<Questao>())
+                    .Select(questao => new QuestaoProvaResponseModel
+                    {
+                        Id = questao.Id,
+                        Nivel = questao.Nivel,
+                        Topico = questao.Topico,
+                        Enunciado = questao.Enunciado,
+                        OpcaoA = questao.OpcaoA,
+                        OpcaoB = questao.OpcaoB,
+                        OpcaoC = questao.OpcaoC,
+                        OpcaoD = questao.OpcaoD,
+                        OpcaoE = questao.OpcaoE
+                    })
+                    .ToList()
+            };
         }
     }
 }

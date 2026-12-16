@@ -157,8 +157,8 @@ Ao analisar novas demandas, consulte estas regras confirmadas:
 2. **E-mail é chave única** por aluno (não permite duplicação).
 3. **Professor tem código sequencial** de 4 dígitos (ex: `0001`, `0002`).
 4. **Troca obrigatória de senha** no primeiro acesso do professor (senha inicial `1111`).
-5. **Prova gera Resultado** com `NivelIdentificado` (A1-C2 CEFR), `TopicosDominados`, `TopicosPendentes` e `PlanoEstudos` via GitHub Models.
-6. **Plano de estudos** é gerado automaticamente com IA (GPT via GitHub Models).
+5. **Prova gera Resultado** com `NivelIdentificado` (A1-C2 CEFR), `TopicosDominados`, `TopicosPendentes` e `PlanoEstudos` via IA local.
+6. **Plano de estudos** é gerado automaticamente pelo Ollama, com modelo configurado em `Ollama:Model`.
 7. **Aluno vê opção E em destaque** visual (bege/âmbar) para não passar despercebida.
 
 ---
@@ -167,7 +167,7 @@ Ao analisar novas demandas, consulte estas regras confirmadas:
 
 - **Front-end:** React + Vite (JavaScript/JSX), Axios, CSS Modules
 - **Back-end:** ASP.NET Core 6.0 (C#), Entity Framework Core, Dapper, SQL Server
-- **IA:** GitHub Models (GPT-4.1 / GPT-4o-mini) com Personal Access Token (PAT)
+- **IA:** Ollama local via HTTP API; configuração por `Ollama:BaseUrl` e `Ollama:Model` (padrão `qwen3:4b`)
 - **Arquitetura:** Camadas (Dominio → Repositorio → Servicos → Api)
 - **Padrões:** Injeção de Dependência, CORS habilitado para React, Stored Procedures/Views/Functions via Dapper
 

@@ -170,7 +170,8 @@
 }
 
 .modal {
-  background: white;
+  background: var(--color-neutral-light);
+  color: var(--color-text-dark);
   border-radius: 12px;
   max-width: 600px;
   width: 90%;
@@ -183,7 +184,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-neutral-dark);
 }
 
 .modal_header h2 {
@@ -196,7 +197,11 @@
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: #999;
+  color: var(--color-text-muted);
+}
+
+.modal_close:hover {
+  color: var(--color-primary);
 }
 
 .modal_body {
@@ -208,7 +213,7 @@
   font-weight: bold;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  color: #333;
+  color: var(--color-text-dark);
 }
 
 .modal_body textarea,
@@ -216,19 +221,21 @@
 .modal_body select {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-neutral-dark);
   border-radius: 4px;
   font-size: 1rem;
   font-family: inherit;
   box-sizing: border-box;
+  color: var(--color-text-dark);
+  background-color: var(--color-neutral-light);
 }
 
 .modal_body textarea:focus,
 .modal_body input:focus,
 .modal_body select:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(122, 47, 47, 0.12);
 }
 
 .contador {
@@ -241,7 +248,7 @@
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-neutral-dark);
 }
 
 .botao_cancelar,
@@ -256,21 +263,21 @@
 }
 
 .botao_cancelar {
-  background: #f0f0f0;
-  color: #333;
+  background: var(--color-neutral-dark);
+  color: var(--color-text-dark);
 }
 
 .botao_cancelar:hover {
-  background: #e0e0e0;
+  background: var(--color-neutral);
 }
 
 .botao_salvar {
-  background: #667eea;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-text-white);
 }
 
 .botao_salvar:hover:not(:disabled) {
-  opacity: 0.9;
+  background: var(--color-primary-dark);
 }
 
 .botao_salvar:disabled {

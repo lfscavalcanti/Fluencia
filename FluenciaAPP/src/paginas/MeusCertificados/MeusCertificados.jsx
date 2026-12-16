@@ -1,3 +1,5 @@
+import { Download } from 'lucide-react';
+
 import { useState, useEffect } from 'react';
 import { listarCertificados, downloadPDF } from '../../services/certificado';
 import styles from './MeusCertificados.module.css';
@@ -119,7 +121,7 @@ export default function PaginaMeusCertificados({ aluno }) {
                 disabled={baixando === cert.nivel}
                 className={styles.botao_download}
               >
-                {baixando === cert.nivel ? 'Baixando...' : '📥 Baixar Certificado'}
+                {baixando === cert.nivel ? 'Baixando...' : <><Download size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Baixar Certificado</>}
               </button>
             </div>
           ))}

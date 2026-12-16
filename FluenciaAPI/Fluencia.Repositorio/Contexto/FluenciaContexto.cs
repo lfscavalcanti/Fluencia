@@ -11,6 +11,7 @@ public class FluenciaContexto : DbContext
     public DbSet<Resultado> Resultados { get; set; } = null!;
     public DbSet<Professor> Professores { get; set; } = null!;
     public DbSet<Certificado> Certificados { get; set; } = null!;
+    public DbSet<Prova> Provas { get; set; } = null!;
 
     public FluenciaContexto() { }
     public FluenciaContexto(DbContextOptions options) : base(options) { }

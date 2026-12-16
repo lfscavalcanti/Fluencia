@@ -55,7 +55,120 @@
 body {
   background-color: var(--color-neutral);
   color: var(--color-text-dark);
-  font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: Roboto, 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: inherit;
+  color: var(--color-text-dark);
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.app-header {
+  width: min(1120px, 100%);
+  min-height: 96px;
+  margin: 0 auto 24px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--color-neutral-dark);
+}
+
+.profile-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--color-neutral-dark);
+}
+
+.profile-switch-button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-switch-button.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.app-main {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.student-navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.student-navigation-button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  background-color: var(--color-neutral-light);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-navigation-button.is-active {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-bottom-width: 3px;
+}
+
+.student-navigation-button:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-white);
+}
+
+.app-message {
+  margin: 20px auto;
+  padding: 14px 18px;
+  border-radius: 6px;
+}
+
+.app-message-error {
+  border: 1px solid var(--color-error);
+  background-color: var(--color-error-light);
+  color: var(--color-error);
 }
 
 /* Botões Primários */
@@ -243,21 +356,6 @@ input::placeholder {
   font-size: 16px;
 }
 
-/* Pauta Musical Background (sutil) */
-.pauta-background {
-  background-image: 
-    linear-gradient(to right, var(--color-primary-light) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-primary-light) 1px, transparent 1px);
-  background-size: 20px 20px;
-  opacity: 0.03;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-
 /* Loading e Skeleton */
 .skeleton {
   background: linear-gradient(90deg, var(--color-neutral-dark) 25%, var(--color-neutral) 50%, var(--color-neutral-dark) 75%);
@@ -279,6 +377,10 @@ input::placeholder {
   :root {
     font-size: 14px;
   }
+
+  .app-header {
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 480px) {
@@ -290,4 +392,33 @@ input::placeholder {
     padding: 12px 16px;
     font-size: 14px;
   }
+
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .profile-switch {
+    width: 100%;
+  }
+
+  .profile-switch-button {
+    flex: 1;
+  }
+
+  .app-main {
+    padding: 0 12px 28px;
+  }
+
+  .student-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .student-navigation-button {
+    width: 100%;
+  }
+
 }

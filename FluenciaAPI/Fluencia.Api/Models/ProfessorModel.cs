@@ -13,7 +13,6 @@ namespace Fluencia.Api.Models
 
     public class AlterarSenhaModel
     {
-        public int Id { get; set; }
         public string NovaSenha { get; set; } = string.Empty;
     }
 }

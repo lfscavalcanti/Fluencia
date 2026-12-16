@@ -53,6 +53,12 @@
   border-color: #581c2b;
 }
 
+.tabelaContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .tabela {
   width: 100%;
   border-collapse: collapse;

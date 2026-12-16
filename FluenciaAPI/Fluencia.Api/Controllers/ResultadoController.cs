@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FluenciaAPI.Dominio;
 using Fluencia.Repositorio.Interfaces;
@@ -23,6 +24,7 @@ namespace Fluencia.Api.Controllers
         // GET api/resultado/obter/{id} - Busca resultado por Id
         [HttpGet]
         [Route("obter/{id}")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ObterPorId(int id)
         {
             try
@@ -55,6 +57,7 @@ namespace Fluencia.Api.Controllers
         // GET api/resultado/listar - Listagem geral para o professor
         [HttpGet]
         [Route("listar")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ListarTodos()
         {
             try
@@ -76,6 +79,14 @@ namespace Fluencia.Api.Controllers
             }
         }
 
+        [HttpGet("professor/aluno/{alunoId}")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
+        public async Task<IActionResult> ObterPorAlunoParaProfessor(int alunoId)
+        {
+            var resultados = await _resultadoRepositorio.ListarPorAluno(alunoId);
+            return resultados.Count == 0 ? NotFound("Nenhum resultado encontrado para este aluno.") : Ok(resultados);
+        }
+
         private static object FormatarResultado(Resultado r, string nomeAluno)
         {
             return new
@@ -87,7 +98,13 @@ namespace Fluencia.Api.Controllers
                 TopicosDominados = JsonSerializer.Deserialize<List<string>>(r.TopicosDominados) ?? new List<string>(),
                 TopicosPendentes = JsonSerializer.Deserialize<List<string>>(r.TopicosPendentes) ?? new List<string>(),
                 r.PlanoEstudos,
-                r.DataAvaliacao
+                r.DataAvaliacao,
+                r.Percentual,
+                r.Acertos,
+                r.TotalQuestoes,
+                r.TipoProva,
+                r.ProximoNivel,
+                r.AvancouNivel
             };
         }
     }

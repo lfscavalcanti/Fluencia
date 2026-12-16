@@ -2,24 +2,49 @@
   max-width: 420px;
   margin: 50px auto;
   padding: 30px;
-  background-color: #ffffff;
+  background-color: var(--color-neutral-light);
   border-radius: 12px;
-  border: 1px solid #ede3d8;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-neutral-dark);
+  box-shadow: var(--shadow-md);
 }
 
 .titulo {
-  font-size: 22px;
-  color: #4a1525;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-dark);
   margin-bottom: 8px;
   text-align: center;
 }
 
 .subtitulo {
-  font-size: 13px;
-  color: #666666;
+  font-size: 16px;
+  color: var(--color-primary);
   margin-bottom: 25px;
   text-align: center;
+}
+
+.modos {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.modoButton {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  background-color: var(--color-neutral-light);
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modoButton:hover,
+.modoAtivo {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
 }
 
 .campo {
@@ -29,41 +54,64 @@
 .campo label {
   display: block;
   margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: bold;
-  color: #4a1525;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-dark);
 }
 
 .campo input {
   width: 100%;
   padding: 10px;
-  border: 1px solid #cccccc;
+  border: 1px solid var(--color-neutral-dark);
   border-radius: 6px;
   font-size: 14px;
+  color: var(--color-text-dark);
+  background-color: var(--color-neutral-light);
 }
 
 .botao {
   width: 100%;
   padding: 12px;
-  background-color: #581c2b;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
 }
 
-.botao:hover {
-  opacity: 0.9;
+.botao:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
 }
 
 .erro {
-  color: #b91c1c;
-  background-color: #fee2e2;
+  color: var(--color-error);
+  background-color: var(--color-error-light);
+  border: 1px solid var(--color-error);
   padding: 10px;
   border-radius: 6px;
   margin-bottom: 15px;
   font-size: 13px;
   text-align: center;
+}
+
+@media (max-width: 480px) {
+  .card {
+    margin: 24px auto;
+    padding: 20px 16px;
+  }
+
+  .titulo {
+    font-size: 24px;
+  }
+
+  .modos {
+    flex-direction: column;
+  }
+
+  .modoButton {
+    width: 100%;
+  }
 }

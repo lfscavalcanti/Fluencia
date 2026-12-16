@@ -29,25 +29,20 @@ const CadastroAluno = ({ onAlunoCadastrado, onAlunoExistente }) => {
     e.preventDefault();
     setErro(null);
 
-    // Busca na lista de alunos o e-mail digitado
-    alunoService.listarAlunos()
+    alunoService.buscarPorEmail(email)
       .then((response) => {
-        const alunoAchado = response.data.find(
-          (a) => a.email.trim().toLowerCase() === email.trim().toLowerCase()
-        );
-
-        if (alunoAchado) {
-          if (onAlunoExistente) {
-            onAlunoExistente(alunoAchado);
-          } else {
-            onAlunoCadastrado(alunoAchado);
-          }
+        if (onAlunoExistente) {
+          onAlunoExistente(response.data);
         } else {
-          setErro('Nenhum aluno encontrado com este e-mail.');
+          onAlunoCadastrado(response.data);
         }
       })
-      .catch(() => {
-        setErro('Erro ao consultar o servidor.');
+      .catch((err) => {
+        if (err.response?.status === 404) {
+          setErro('Nenhum aluno encontrado com este e-mail.');
+        } else {
+          setErro('Erro ao consultar o servidor.');
+        }
       });
   };
 
@@ -56,22 +51,12 @@ const CadastroAluno = ({ onAlunoCadastrado, onAlunoExistente }) => {
       <h2 className={styles.titulo}>Nivelamento de Inglês</h2>
       <p className={styles.subtitulo}>Art Manha — Escola de Música e Idiomas</p>
 
-      {/* Abinhas: Novo Aluno vs Já sou Aluno */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+      <div className={styles.modos}>
         <button
           type="button"
           onClick={() => { setModo('novo'); setErro(null); }}
-          style={{
-            flex: 1,
-            padding: '8px',
-            borderRadius: '6px',
-            border: '1px solid #ede3d8',
-            cursor: 'pointer',
-            fontWeight: 'bold',
-            fontSize: '12px',
-            backgroundColor: modo === 'novo' ? '#581c2b' : '#faf6f0',
-            color: modo === 'novo' ? '#ffffff' : '#6b4d4d'
-          }}
+          className={`${styles.modoButton} ${modo === 'novo' ? styles.modoAtivo : ''}`}
+          aria-pressed={modo === 'novo'}
         >
           Novo Aluno
         </button>
@@ -79,17 +64,8 @@ const CadastroAluno = ({ onAlunoCadastrado, onAlunoExistente }) => {
         <button
           type="button"
           onClick={() => { setModo('existente'); setErro(null); }}
-          style={{
-            flex: 1,
-            padding: '8px',
-            borderRadius: '6px',
-            border: '1px solid #ede3d8',
-            cursor: 'pointer',
-            fontWeight: 'bold',
-            fontSize: '12px',
-            backgroundColor: modo === 'existente' ? '#581c2b' : '#faf6f0',
-            color: modo === 'existente' ? '#ffffff' : '#6b4d4d'
-          }}
+          className={`${styles.modoButton} ${modo === 'existente' ? styles.modoAtivo : ''}`}
+          aria-pressed={modo === 'existente'}
         >
           Já sou Aluno
         </button>

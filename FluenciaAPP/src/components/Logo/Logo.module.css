@@ -1,17 +1,59 @@
-.logoContainer {
-  display: flex;
-  justify-content: center;
+.logoLink {
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 12px;
+  color: var(--color-text-dark);
+  text-decoration: none;
 }
 
-.logoPlaceholder {
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--art-marrom, #7A2F2F);
-  letter-spacing: 1px;
-  padding: 8px 16px;
-  background-color: rgba(245, 230, 211, 0.3);
-  border-radius: 8px;
+.logoLink:hover {
+  color: var(--color-primary);
+  text-decoration: none;
 }
 
+.logoMark {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 60px;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
+.brandName {
+  color: var(--color-text-dark);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brandTagline {
+  color: var(--color-text-light);
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .logoMark {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 8px;
+  }
+
+  .brandName {
+    font-size: 16px;
+  }
+
+  .brandTagline {
+    font-size: 11px;
+  }
+}

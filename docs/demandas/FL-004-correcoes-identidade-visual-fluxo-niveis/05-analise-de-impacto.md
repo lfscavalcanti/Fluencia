@@ -1,11 +1,11 @@
 # FL-004: Análise de Impacto
 
 **Data:** 09 de Dezembro de 2026  
-**Status:** 🔄 EM PROGRESSO (Etapa 5/10)
+**Status:**  EM PROGRESSO (Etapa 5/10)
 
 ---
 
-## 🎯 Componentes Afetados
+## Componentes Afetados
 
 ### Backend (C#)
 
@@ -13,43 +13,43 @@
 ```
 Mudança: +4 campos de nível
 Impacto:
-  ✅ Sem quebra de compatibilidade (campos nullable)
-  ⚠️ Migration necessária
-  ✅ Sem impacto em outros services
+  [OK] Sem quebra de compatibilidade (campos nullable)
+  [ATENCAO] Migration necessária
+  [OK] Sem impacto em outros services
 ```
 
 **2. Prova.cs** - CRÍTICO
 ```
 Mudança: +2 campos (TipoProva, NivelProva)
 Impacto:
-  ✅ Novo schema
-  ⚠️ Queries precisam filtrar por nível
-  ✅ Existentes provas funcionam (backward compat)
+  [OK] Novo schema
+  [ATENCAO] Queries precisam filtrar por nível
+  [OK] Existentes provas funcionam (backward compat)
 ```
 
 **3. ProvaService.cs** - NOVO
 ```
 Impacto:
-  ✅ Novo arquivo, sem conflitos
-  ✅ Lógica de diagnóstico vs progressão
-  ✅ Regras de negócio centralizadas
+  [OK] Novo arquivo, sem conflitos
+  [OK] Lógica de diagnóstico vs progressão
+  [OK] Regras de negócio centralizadas
 ```
 
 **4. QuestaoRepositorio** - MODERADO
 ```
 Mudança: +1 método (BuscarPorNivel)
 Impacto:
-  ✅ Sem quebra de métodos existentes
-  ✅ Index em Questao.Nivel melhora performance
-  ✅ Queries optimizadas
+  [OK] Sem quebra de métodos existentes
+  [OK] Index em Questao.Nivel melhora performance
+  [OK] Queries optimizadas
 ```
 
 **5. ProvaController** - NOVO
 ```
 Impacto:
-  ✅ Novo controller, sem conflitos
-  ✅ 3 endpoints novos
-  ✅ Sem impacto em rotas existentes
+  [OK] Novo controller, sem conflitos
+  [OK] 3 endpoints novos
+  [OK] Sem impacto em rotas existentes
 ```
 
 ### Frontend (React)
@@ -57,27 +57,27 @@ Impacto:
 **1. colors.css** - GLOBAL
 ```
 Impacto ALTO:
-  ⚠️ Novo arquivo global
-  ✅ Import em App.jsx antes de tudo
-  ⚠️ Todos .module.css precisam atualizar para usar vars
-  ✅ Sem quebra, implementação gradual
+  [ATENCAO] Novo arquivo global
+  [OK] Import em App.jsx antes de tudo
+  [ATENCAO] Todos .module.css precisam atualizar para usar vars
+  [OK] Sem quebra, implementação gradual
 ```
 
 **2. Logo.jsx** - NOVO
 ```
 Impacto:
-  ✅ Novo componente
-  ✅ Sem dependências complexas
-  ✅ Importável em qualquer lugar
+  [OK] Novo componente
+  [OK] Sem dependências complexas
+  [OK] Importável em qualquer lugar
 ```
 
 **3. Componentes Prova (5 novos)** - ALTO
 ```
 Impacto:
-  ✅ Novos arquivos
-  ⚠️ Integração em App.jsx (routing)
-  ✅ Sem quebra em componentes existentes
-  ✅ Podem substituir Prova.jsx existente
+  [OK] Novos arquivos
+  [ATENCAO] Integração em App.jsx (routing)
+  [OK] Sem quebra em componentes existentes
+  [OK] Podem substituir Prova.jsx existente
 ```
 
 **4. App.jsx** - MODERADO
@@ -89,8 +89,8 @@ Mudanças:
   - Nova rota para /prova
   
 Impacto:
-  ✅ Sem quebra, apenas adições
-  ✅ Routing já existe
+  [OK] Sem quebra, apenas adições
+  [OK] Routing já existe
 ```
 
 **5. Todos .module.css** - MODERADO
@@ -101,23 +101,23 @@ Gradual (não urgente):
   - Pode ser feito incrementalmente
   
 Impacto:
-  ✅ Sem quebra de funcionalidade
-  ✅ Apenas styling
+  [OK] Sem quebra de funcionalidade
+  [OK] Apenas styling
 ```
 
 ---
 
-## ⚠️ Riscos Identificados e Mitigação
+## Riscos Identificados e Mitigação
 
 ### RISCO 1: Migration do Banco de Dados
 **Probabilidade:** Muito Alta  
 **Severidade:** Alta  
 **Mitigação:**
 ```
-✅ Executar migration em dev/staging antes produção
-✅ Backup do banco antes de aplicar
-✅ Script de rollback pronto
-✅ Testar com dados de produção em staging
+[OK] Executar migration em dev/staging antes produção
+[OK] Backup do banco antes de aplicar
+[OK] Script de rollback pronto
+[OK] Testar com dados de produção em staging
 ```
 
 ### RISCO 2: Novo Schema Quebra Queries Antigas
@@ -125,10 +125,10 @@ Impacto:
 **Severidade:** Alta  
 **Mitigação:**
 ```
-✅ TipoProva e NivelProva com defaults
-✅ Queries antigas continuam funcionando
-✅ Seed de dados com TipoProva="Progressao"
-✅ Testes de compatibilidade
+[OK] TipoProva e NivelProva com defaults
+[OK] Queries antigas continuam funcionando
+[OK] Seed de dados com TipoProva="Progressao"
+[OK] Testes de compatibilidade
 ```
 
 ### RISCO 3: Colors.css Quebra Styling
@@ -136,10 +136,10 @@ Impacto:
 **Severidade:** Média  
 **Mitigação:**
 ```
-✅ CSS vars fallback para browsers antigos
-✅ Atualizar .module.css gradualmente
-✅ Testes visuais em todos browsers
-✅ Mobile e desktop testados
+[OK] CSS vars fallback para browsers antigos
+[OK] Atualizar .module.css gradualmente
+[OK] Testes visuais em todos browsers
+[OK] Mobile e desktop testados
 ```
 
 ### RISCO 4: Lógica de Nível em ProvaService Errada
@@ -147,10 +147,10 @@ Impacto:
 **Severidade:** Crítica (negócio quebra)  
 **Mitigação:**
 ```
-✅ 22 CAs cobrem toda lógica
-✅ Unit tests para cada cenário
-✅ Teste manual em staging com dados reais
-✅ Professor + aluno testam end-to-end
+[OK] 22 CAs cobrem toda lógica
+[OK] Unit tests para cada cenário
+[OK] Teste manual em staging com dados reais
+[OK] Professor + aluno testam end-to-end
 ```
 
 ### RISCO 5: Performance - Muitas Queries Nível
@@ -158,10 +158,10 @@ Impacto:
 **Severidade:** Média  
 **Mitigação:**
 ```
-✅ Index em Questao(Nivel)
-✅ Caching de níveis comum (C2 raro)
-✅ Teste de performance: < 100ms (target)
-✅ Monitor em produção (Application Insights)
+[OK] Index em Questao(Nivel)
+[OK] Caching de níveis comum (C2 raro)
+[OK] Teste de performance: < 100ms (target)
+[OK] Monitor em produção (Application Insights)
 ```
 
 ### RISCO 6: UX Confusa - Aluno não sabe o que fazer
@@ -169,59 +169,59 @@ Impacto:
 **Severidade:** Alta (negócio)  
 **Mitigação:**
 ```
-✅ IndicadorNivel badge claro "Você está em A1"
-✅ Botões CTAs distintos (Repetir, Avançar)
-✅ Instruções nas provas ("Esta é prova diagnóstica")
-✅ Mensagem de resultado clara
-✅ Testes com usuários reais
+[OK] IndicadorNivel badge claro "Você está em A1"
+[OK] Botões CTAs distintos (Repetir, Avançar)
+[OK] Instruções nas provas ("Esta é prova diagnóstica")
+[OK] Mensagem de resultado clara
+[OK] Testes com usuários reais
 ```
 
 ---
 
-## 📊 Matriz de Impacto
+## Matriz de Impacto
 
 ### Componentes Críticos (Precisam de Revisão Especial)
 
 | Componente | Críticidade | Risco | Mitigação |
 |-----------|------------|-------|-----------|
-| ProvaService.cs | 🔴 Crítica | Alta | 22 CAs, QA manual |
-| Aluno migration | 🔴 Crítica | Alta | Backup, rollback |
-| ProvaController | 🟡 Alta | Média | Teste endpoint |
-| colors.css | 🟡 Alta | Média | Teste visual |
-| SelecaoProva.jsx | 🟡 Alta | Média | Teste lógica if |
+| ProvaService.cs |  Crítica | Alta | 22 CAs, QA manual |
+| Aluno migration |  Crítica | Alta | Backup, rollback |
+| ProvaController |  Alta | Média | Teste endpoint |
+| colors.css |  Alta | Média | Teste visual |
+| SelecaoProva.jsx |  Alta | Média | Teste lógica if |
 
 ---
 
-## 🧪 Teste Strategy
+## Teste Strategy
 
 ### Unit Tests (Backend)
 ```
-✅ ProvaService.CriarProvaDiagnostica()
+[OK] ProvaService.CriarProvaDiagnostica()
    └─ Verifica 60 Q (10 cada nível)
-✅ ProvaService.FinalizarProva() com 80%+
+[OK] ProvaService.FinalizarProva() com 80%+
    └─ Aluno avança nível
-✅ ProvaService.FinalizarProva() com <80%
+[OK] ProvaService.FinalizarProva() com <80%
    └─ Aluno repete nível
-✅ QuestaoRepositorio.BuscarPorNivel()
+[OK] QuestaoRepositorio.BuscarPorNivel()
    └─ Retorna só questões do nível
 ```
 
 ### Integration Tests (Backend)
 ```
-✅ Fluxo completo: Create Diag → Result → Aluno.NivelAtual atualizado
-✅ Prova progressão: Create Prog → Result → Certificado criado
-✅ Performance: BuscarPorNivel com 1000 questões < 100ms
+[OK] Fluxo completo: Create Diag → Result → Aluno.NivelAtual atualizado
+[OK] Prova progressão: Create Prog → Result → Certificado criado
+[OK] Performance: BuscarPorNivel com 1000 questões < 100ms
 ```
 
 ### Manual Testing (Frontend)
 ```
-✅ Novo aluno: faz diagnóstico → vê resultado
-✅ Aluno A1: próxima prova só A1
-✅ 80%+ A1: "Avançar A2" button appears
-✅ Cores consistentes: todas páginas marrom #7A2F2F
-✅ Logo visível: todas páginas
-✅ Mobile: responsive em 375px+
-✅ Browser: Chrome, Firefox, Safari, Edge
+[OK] Novo aluno: faz diagnóstico → vê resultado
+[OK] Aluno A1: próxima prova só A1
+[OK] 80%+ A1: "Avançar A2" button appears
+[OK] Cores consistentes: todas páginas marrom #7A2F2F
+[OK] Logo visível: todas páginas
+[OK] Mobile: responsive em 375px+
+[OK] Browser: Chrome, Firefox, Safari, Edge
 ```
 
 ### QA Scenarios (22 CAs)
@@ -235,7 +235,7 @@ Todos 22 CAs devem passar
 
 ---
 
-## 📈 Performance Impact
+## Performance Impact
 
 ### Antes (Atual)
 ```
@@ -256,7 +256,7 @@ Performance: Esperado < 100ms com índices
 
 ---
 
-## 🔄 Dependências Entre Componentes
+## Dependências Entre Componentes
 
 ```
 App.jsx
@@ -282,7 +282,7 @@ App.jsx
 
 ---
 
-## ✅ Critérios de Saída
+## Critérios de Saída
 
 - [ ] 0 Build errors (backend)
 - [ ] 0 Build errors (frontend)
@@ -297,6 +297,6 @@ App.jsx
 ---
 
 **Documento:** 05-analise-de-impacto.md (FL-004)  
-**Status:** ✅ COMPLETO
+**Status:** [OK] COMPLETO
 
 **Próxima:** Etapa 6 (Plano)

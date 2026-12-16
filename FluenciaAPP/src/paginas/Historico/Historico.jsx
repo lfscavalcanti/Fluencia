@@ -1,3 +1,5 @@
+import { TrendingUp, TrendingDown, ArrowRight, Check } from 'lucide-react';
+
 import { useState, useEffect } from 'react';
 import { obterHistorico } from '../../services/resultado';
 import styles from './Historico.module.css';
@@ -58,9 +60,9 @@ export default function PaginaHistorico({ aluno }) {
     const idxAtual = NIVEIS.indexOf(nivelAtual);
     const idxAnterior = NIVEIS.indexOf(nivelAnterior);
 
-    if (idxAtual > idxAnterior) return { status: 'Melhorou', emoji: '📈', classe: 'melhorou' };
-    if (idxAtual < idxAnterior) return { status: 'Piorou', emoji: '📉', classe: 'piorou' };
-    return { status: 'Manteve', emoji: '➡️', classe: 'manteve' };
+    if (idxAtual > idxAnterior) return { status: 'Melhorou', icone: <TrendingUp size={16} aria-hidden="true" style={{ verticalAlign: 'middle' }} />, classe: 'melhorou' };
+    if (idxAtual < idxAnterior) return { status: 'Piorou', icone: <TrendingDown size={16} aria-hidden="true" style={{ verticalAlign: 'middle' }} />, classe: 'piorou' };
+    return { status: 'Manteve', icone: <ArrowRight size={16} aria-hidden="true" style={{ verticalAlign: 'middle' }} />, classe: 'manteve' };
   };
 
   if (!aluno?.id) {
@@ -117,6 +119,23 @@ export default function PaginaHistorico({ aluno }) {
           {historico.map((resultado, index) => {
             const dominados = parseTopicos(resultado.topicosDominados);
             const pendentes = parseTopicos(resultado.topicosPendentes);
+            const possuiPercentual =
+              resultado.percentual !== null &&
+              resultado.percentual !== undefined &&
+              Number.isFinite(Number(resultado.percentual));
+            const totalQuestoes = Number(resultado.totalQuestoes) || 0;
+            const tipoProva = resultado.tipoProva === 'Diagnostica'
+              ? 'Diagnóstico'
+              : resultado.tipoProva === 'Progressao'
+                ? 'Progressão'
+                : 'Avaliação anterior';
+            const desfecho = resultado.tipoProva === 'Diagnostica'
+              ? `Nível identificado: ${resultado.nivelIdentificado}`
+              : resultado.tipoProva === 'Progressao'
+                ? resultado.avancouNivel
+                  ? `Avançou para ${resultado.proximoNivel}`
+                  : `Manteve ${resultado.nivelIdentificado}`
+                : 'Não há dados de progressão para esta avaliação.';
             const comparacao =
               index < historico.length - 1
                 ? compararNiveis(resultado.nivelIdentificado, historico[index + 1].nivelIdentificado)
@@ -140,10 +159,19 @@ export default function PaginaHistorico({ aluno }) {
                   </div>
                 </div>
 
+                <div className={styles.resultadoResumo} role="group" aria-label="Resumo da tentativa">
+                  <span>{tipoProva}</span>
+                  {possuiPercentual && <strong>{resultado.percentual}%</strong>}
+                  {totalQuestoes > 0 && (
+                    <span>{resultado.acertos} de {totalQuestoes} questões</span>
+                  )}
+                  <span>{desfecho}</span>
+                </div>
+
                 {comparacao && (
                   <div className={`${styles.comparacao} ${styles[comparacao.classe]}`}>
                     <p>
-                      <strong>Comparação:</strong> {comparacao.emoji} {comparacao.status} em relação
+                      <strong>Comparação:</strong> {comparacao.icone} {comparacao.status} em relação
                       à tentativa anterior
                     </p>
                   </div>
@@ -155,7 +183,7 @@ export default function PaginaHistorico({ aluno }) {
                     {dominados.length > 0 ? (
                       dominados.map((topico, idx) => (
                         <div key={idx} className={styles.item_verde}>
-                          ✓ {topico}
+                          <Check size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />{topico}
                         </div>
                       ))
                     ) : (

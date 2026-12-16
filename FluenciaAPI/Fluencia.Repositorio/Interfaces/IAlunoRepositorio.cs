@@ -6,6 +6,8 @@ namespace Fluencia.Repositorio.Interfaces
     {
         Task Adicionar(Aluno aluno);
         Task<Aluno?> BuscarPorId(int id);
+        Task<Aluno?> BuscarPorEmail(string email);
+        Task Atualizar(Aluno aluno);
         Task<List<Aluno>> ListarTodos();
 
         // Métodos avançados de Banco de Dados com Dapper

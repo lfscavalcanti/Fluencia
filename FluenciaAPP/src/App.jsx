@@ -1,27 +1,61 @@
 import { useState } from 'react';
 import './styles/colors.css';
 import CadastroAluno from './paginas/CadastroAluno/CadastroAluno.jsx';
-import Prova from './paginas/Prova/Prova.jsx';
+import { SelecaoProva } from './paginas/Prova/SelecaoProva.jsx';
+import { IndicadorNivel } from './paginas/Prova/IndicadorNivel.jsx';
+import { ResultadoProva } from './paginas/Prova/ResultadoProva.jsx';
 import Resultado from './paginas/Resultado/Resultado.jsx';
 import PainelProfessor from './paginas/PainelProfessor/PainelProfessor.jsx';
 import PaginaHistorico from './paginas/Historico/Historico.jsx';
 import PaginaMeusCertificados from './paginas/MeusCertificados/MeusCertificados.jsx';
 import Logo from './components/Logo/Logo.jsx';
 import alunoService from './services/aluno.js';
+import { listarCertificados } from './services/certificado.js';
 
 function App() {
   const [perfilAtivo, setPerfilAtivo] = useState('aluno');
   const [aluno, setAluno] = useState(null);
   const [resultado, setResultado] = useState(null);
+  const [resultadoNivel, setResultadoNivel] = useState(null);
+  const [tipoProvaAtual, setTipoProvaAtual] = useState('Progressao');
   const [telaAtiva, setTelaAtiva] = useState('prova'); // 'prova' | 'historico' | 'certificados'
+  const [certificados, setCertificados] = useState([]);
+  const [certificadosCarregando, setCertificadosCarregando] = useState(false);
+  const [erroCertificados, setErroCertificados] = useState(null);
+  const [erroResultado, setErroResultado] = useState(null);
+
+  const carregarCertificados = async (alunoId) => {
+    setCertificadosCarregando(true);
+    setErroCertificados(null);
+
+    try {
+      const dados = await listarCertificados(alunoId);
+      setCertificados(dados.map((certificado) => certificado.nivel));
+    } catch (error) {
+      console.error('Erro ao carregar certificados do aluno:', error);
+      setCertificados([]);
+      setErroCertificados('Não foi possível carregar os certificados.');
+    } finally {
+      setCertificadosCarregando(false);
+    }
+  };
 
   const handleNovoAluno = (alunoCadastrado) => {
     setAluno(alunoCadastrado);
     setResultado(null);
+    setResultadoNivel(null);
+    setCertificados([]);
+    setCertificadosCarregando(false);
+    setErroCertificados(null);
+    setErroResultado(null);
   };
 
   const handleAlunoExistente = (alunoCadastrado) => {
     setAluno(alunoCadastrado);
+    setResultado(null);
+    setResultadoNivel(null);
+    setErroResultado(null);
+    setTelaAtiva('prova');
 
     alunoService.obterResultados(alunoCadastrado.id)
       .then((res) => {
@@ -33,67 +67,72 @@ function App() {
         } else {
           setResultado(null);
         }
-      })
-      .catch(() => {
+      }).catch((error) => {
+        if (error.response?.status === 404) {
+          setResultado(null);
+          return;
+        }
+
+        console.error('Erro ao carregar resultados do aluno:', error);
         setResultado(null);
+        setErroResultado('Não foi possível carregar os resultados do aluno.');
       });
+
+    void carregarCertificados(alunoCadastrado.id);
   };
 
   const handleFinalizarProva = (resultadoFinal) => {
-    setResultado(resultadoFinal);
+    setResultadoNivel(resultadoFinal);
+    setTipoProvaAtual(resultadoFinal.tipoProva);
+    setErroResultado(null);
+    setAluno((atual) => atual ? {
+      ...atual,
+      JaFezDiagnostico: resultadoFinal.tipoProva === 'Diagnostica' ? true : atual.JaFezDiagnostico,
+      jaFezDiagnostico: resultadoFinal.tipoProva === 'Diagnostica' ? true : atual.jaFezDiagnostico,
+      nivelAtual: resultadoFinal.proximoNivel || atual.nivelAtual || atual.NivelAtual,
+      NivelAtual: resultadoFinal.proximoNivel || atual.NivelAtual || atual.nivelAtual
+    } : atual);
+
+    if (resultadoFinal.avancouNivel && aluno?.id) {
+      void carregarCertificados(aluno.id);
+    }
   };
 
   const handleFazerNovoTeste = () => {
     setResultado(null);
+    setResultadoNivel(null);
+    setTelaAtiva('prova');
   };
 
   const handleSair = () => {
     setAluno(null);
     setResultado(null);
+    setResultadoNivel(null);
+    setCertificados([]);
+    setCertificadosCarregando(false);
+    setErroCertificados(null);
+    setErroResultado(null);
   };
 
   return (
-    <div>
-      <header style={{ textAlign: 'center', padding: '25px 10px 10px 10px' }}>
+    <div className="app-shell">
+      <div className="app-content">
+      <header className="app-header">
         <Logo />
-        <h1 style={{ fontFamily: 'Georgia, serif', color: '#4a1525', letterSpacing: '2px', margin: '0 0 4px 0' }}>
-          ART MANHA
-        </h1>
-        <p style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '3px', color: '#7a6060', margin: '0 0 15px 0' }}>
-          Escola de Música e Idiomas
-        </p>
 
         {!aluno && (
-          <div style={{ display: 'inline-flex', backgroundColor: '#ede3d8', borderRadius: '20px', padding: '4px' }}>
+          <div className="profile-switch">
             <button
               type="button"
               onClick={() => setPerfilAtivo('aluno')}
-              style={{
-                padding: '6px 18px',
-                borderRadius: '16px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: '13px',
-                backgroundColor: perfilAtivo === 'aluno' ? '#ffffff' : 'transparent',
-                color: perfilAtivo === 'aluno' ? '#4a1525' : '#6b4d4d'
-              }}
+              className={`profile-switch-button ${perfilAtivo === 'aluno' ? 'is-active' : ''}`}
             >
               Aluno
             </button>
             <button
               type="button"
               onClick={() => setPerfilAtivo('professor')}
-              style={{
-                padding: '6px 18px',
-                borderRadius: '16px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: '13px',
-                backgroundColor: perfilAtivo === 'professor' ? '#ffffff' : 'transparent',
-                color: perfilAtivo === 'professor' ? '#4a1525' : '#6b4d4d'
-              }}
+              className={`profile-switch-button ${perfilAtivo === 'professor' ? 'is-active' : ''}`}
             >
               Professor
             </button>
@@ -106,7 +145,7 @@ function App() {
       )}
 
       {perfilAtivo === 'aluno' && (
-        <main>
+        <main className="app-main">
           {!aluno && (
             <CadastroAluno 
               onAlunoCadastrado={handleNovoAluno} 
@@ -115,25 +154,45 @@ function App() {
           )}
 
           {aluno && !resultado && (
-            <Prova aluno={aluno} onFinalizarProva={handleFinalizarProva} />
+            <>
+              {erroResultado ? (
+                <p className="app-message app-message-error" role="alert">{erroResultado}</p>
+              ) : (
+                <>
+              <IndicadorNivel
+                nivel={aluno.nivelAtual || aluno.NivelAtual || 'A1'}
+                jaFezDiagnostico={Boolean(aluno.JaFezDiagnostico ?? aluno.jaFezDiagnostico)}
+                certificados={certificados}
+                carregandoCertificados={certificadosCarregando}
+                erroCertificados={erroCertificados}
+                onIniciarProva={() => document.getElementById('prova-atual')?.scrollIntoView({ behavior: 'smooth' })}
+              />
+              {resultadoNivel ? (
+                <ResultadoProva
+                  resultado={resultadoNivel}
+                  tipoProva={tipoProvaAtual}
+                  nivelAtual={aluno.nivelAtual || aluno.NivelAtual || 'A1'}
+                  alunoId={aluno.id}
+                  onContinuar={() => setResultadoNivel(null)}
+                />
+              ) : (
+                <div id="prova-atual">
+                  <SelecaoProva aluno={aluno} onProvaCompleta={handleFinalizarProva} />
+                </div>
+              )}
+                </>
+              )}
+            </>
           )}
 
           {aluno && resultado && (
             <div>
-              <div style={{ textAlign: 'center', marginBottom: '15px', display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div className="student-navigation">
                 <button
                   type="button"
                   onClick={() => setTelaAtiva('prova')}
-                  style={{
-                    padding: '6px 16px',
-                    backgroundColor: telaAtiva === 'prova' ? '#581c2b' : '#f7eff1',
-                    color: telaAtiva === 'prova' ? '#ffffff' : '#581c2b',
-                    border: '1px solid #e5d9ce',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}
+                  className={`student-navigation-button ${telaAtiva === 'prova' ? 'is-active' : ''}`}
+                  aria-pressed={telaAtiva === 'prova'}
                 >
                   Resultado
                 </button>
@@ -141,16 +200,8 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setTelaAtiva('historico')}
-                  style={{
-                    padding: '6px 16px',
-                    backgroundColor: telaAtiva === 'historico' ? '#581c2b' : '#f7eff1',
-                    color: telaAtiva === 'historico' ? '#ffffff' : '#581c2b',
-                    border: '1px solid #e5d9ce',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}
+                  className={`student-navigation-button ${telaAtiva === 'historico' ? 'is-active' : ''}`}
+                  aria-pressed={telaAtiva === 'historico'}
                 >
                   Histórico
                 </button>
@@ -158,16 +209,8 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setTelaAtiva('certificados')}
-                  style={{
-                    padding: '6px 16px',
-                    backgroundColor: telaAtiva === 'certificados' ? '#581c2b' : '#f7eff1',
-                    color: telaAtiva === 'certificados' ? '#ffffff' : '#581c2b',
-                    border: '1px solid #e5d9ce',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}
+                  className={`student-navigation-button ${telaAtiva === 'certificados' ? 'is-active' : ''}`}
+                  aria-pressed={telaAtiva === 'certificados'}
                 >
                   Meus Certificados
                 </button>
@@ -175,18 +218,9 @@ function App() {
                 <button
                   type="button"
                   onClick={handleSair}
-                  style={{
-                    padding: '6px 16px',
-                    backgroundColor: '#f7eff1',
-                    color: '#581c2b',
-                    border: '1px solid #e5d9ce',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}
+                  className="student-navigation-button"
                 >
-                  ← Sair da Conta
+                  Sair da Conta
                 </button>
               </div>
 
@@ -208,6 +242,7 @@ function App() {
           )}
         </main>
       )}
+      </div>
     </div>
   );
 }

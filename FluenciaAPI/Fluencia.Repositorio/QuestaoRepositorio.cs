@@ -74,13 +74,13 @@ namespace Fluencia.Repositorio
         }
 
         /// <summary>
-        /// ✨ FL-004: Buscar questões por nível (para diagnóstico e progressão)
+        /// FL-004: Buscar questões por nível (para diagnóstico e progressão)
         /// </summary>
         public async Task<List<Questao>> BuscarPorNivel(string nivel, int quantidade, CancellationToken cancellationToken = default)
         {
             var questoes = await _contexto.Questoes
                 .Where(q => q.Nivel == nivel && q.Ativa)
-                .OrderBy(q => EF.Functions.Random())  // Aleatório
+                .OrderBy(_ => Guid.NewGuid())
                 .Take(quantidade)
                 .ToListAsync(cancellationToken);
 

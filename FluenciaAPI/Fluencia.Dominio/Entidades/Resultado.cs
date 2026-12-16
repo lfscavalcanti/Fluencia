@@ -10,7 +10,12 @@ namespace FluenciaAPI.Dominio
         public string PlanoEstudos { get; set; }
         public DateTime DataAvaliacao { get; set; }
         
-        // ✨ FL-004: Campo de percentual (para diagnóstico e progressão)
+        // FL-004: Campo de percentual (para diagnóstico e progressão)
         public int Percentual { get; set; }
+        public int Acertos { get; set; }
+        public int TotalQuestoes { get; set; }
+        public string? TipoProva { get; set; }
+        public string? ProximoNivel { get; set; }
+        public bool AvancouNivel { get; set; }
     }
 }

@@ -1,12 +1,12 @@
 # FL-004: Correcções - Identidade Visual & Fluxo de Níveis
 
 **Data:** 09 de Dezembro de 2026  
-**Status:** 🔴 CRÍTICO - Bloqueia aprovação  
+**Status:** CRÍTICO - Bloqueia aprovação
 **Prioridade:** ALTA
 
 ---
 
-## 📋 Problema Identificado
+## Problema Identificado
 
 ### 1. Identidade Visual Incorreta
 - Cores não seguem ART MANHA
@@ -22,23 +22,23 @@
 
 ---
 
-## 🎯 Solução Proposta
+## Solução Proposta
 
 ### Identidade Visual (FL-004-Visual)
-✅ Logo ART MANHA (canto superior)  
-✅ Paleta: Marrom `#7A2F2F`, Bege `#F5E6D3`, Preto  
-✅ Elementos: Pautas musicais, notas, símbolos  
-✅ Tipografia: Consistente em todas telas  
+[OK] Logo ART MANHA (canto superior)
+[OK] Paleta: Marrom `#7A2F2F`, Bege `#F5E6D3`, Preto
+[OK] Elementos: Pautas musicais, notas, símbolos
+[OK] Tipografia: Consistente em todas telas
 
 ### Fluxo de Níveis (FL-004-Fluxo)
-✅ Prova Diagnóstica (questões mistas) → Identifica nível  
-✅ Provas Progressão (apenas nível atual) → Avança ou repete  
-✅ Certificado por nível conquistado → Acumula  
-✅ Interface clara: "Você está em A1"  
+[OK] Prova Diagnóstica (questões mistas) → Identifica nível
+[OK] Provas Progressão (apenas nível atual) → Avança ou repete
+[OK] Certificado por nível conquistado → Acumula
+[OK] Interface clara: "Você está em A1"
 
 ---
 
-## 🔧 Componentes a Criar/Modificar
+## Componentes a Criar/Modificar
 
 ### Backend
 - [ ] Aluno.cs: +3 campos (NivelDiagnostico, NivelAtual, JaFezDiagnostico)
@@ -106,7 +106,7 @@ A15: Sim. Aluno pode repetir quantas vezes.
 
 ---
 
-## 📊 Critérios de Aceite (Inicial)
+## Critérios de Aceite (Inicial)
 
 - [ ] CA-04-001: Prova diagnóstica exibida na 1ª vez
 - [ ] CA-04-002: Resultado diagnóstico = 1 nível (A1-C2)
@@ -121,7 +121,7 @@ A15: Sim. Aluno pode repetir quantas vezes.
 
 ---
 
-## 🎨 Referência Visual
+## Referência Visual
 
 **Logo:** ART MANHA (piano + pautas)  
 **Cores Principais:** 
@@ -138,4 +138,4 @@ Texto: #333333
 ---
 
 **Documento:** 01-entendimento.md (FL-004)  
-**Status:** ✅ COMPLETO
+**Status:** [OK] COMPLETO

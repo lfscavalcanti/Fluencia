@@ -1,18 +1,27 @@
-import { HttpClient } from './client';
+import { HttpClient, refreshCsrfToken } from './client';
 
 export default {
-  login(codigo, senha) {
-    return HttpClient.post('/api/Professor/login', {
+  async login(codigo, senha) {
+    const response = await HttpClient.post('/api/Professor/login', {
       codigo: codigo,
       senha: senha
     });
+    await refreshCsrfToken();
+    return response;
   },
 
-  alterarSenha(id, novaSenha) {
-    return HttpClient.put('/api/Professor/alterar-senha', {
-      id: id,
+  async alterarSenha(novaSenha) {
+    const response = await HttpClient.put('/api/Professor/alterar-senha', {
       novaSenha: novaSenha
     });
+    await refreshCsrfToken();
+    return response;
+  },
+
+  async logout() {
+    const response = await HttpClient.post('/api/Professor/logout');
+    await refreshCsrfToken();
+    return response;
   },
 
   listarAlunos() {
@@ -20,7 +29,7 @@ export default {
   },
 
   obterResultadosAluno(alunoId) {
-    return HttpClient.get(`/api/Resultado/aluno/${alunoId}`);
+    return HttpClient.get(`/api/Resultado/professor/aluno/${alunoId}`);
   },
 
   cadastrarQuestao(dados) {

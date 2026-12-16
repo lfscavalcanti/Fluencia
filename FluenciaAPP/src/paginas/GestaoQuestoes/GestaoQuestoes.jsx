@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react';
+import { Pencil, Trash2, X } from 'lucide-react';
+
+import { useState, useEffect, useCallback } from 'react';
 import { listarPorProfessor, criar, editar, deletar } from '../../services/questao';
 import styles from './GestaoQuestoes.module.css';
 
@@ -24,23 +26,33 @@ export default function PaginaGestaoQuestoes({ professor }) {
     topico: 'Present Simple'
   });
 
+  const carregar = useCallback(
+    () => listarPorProfessor(professor.id),
+    [professor]
+  );
+
   useEffect(() => {
     if (!professor?.id) return;
-    carregar();
-  }, [professor?.id]);
+    let ativo = true;
 
-  const carregar = async () => {
-    try {
-      setCarregando(true);
-      setErro(null);
-      const dados = await listarPorProfessor(professor.id);
-      setQuestoes(dados || []);
-    } catch (err) {
-      setErro(err.message || 'Erro ao carregar questões');
-    } finally {
-      setCarregando(false);
-    }
-  };
+    carregar()
+      .then((dados) => {
+        if (ativo) {
+          setQuestoes(dados || []);
+          setErro(null);
+        }
+      })
+      .catch((err) => {
+        if (ativo) setErro(err.message || 'Erro ao carregar questões');
+      })
+      .finally(() => {
+        if (ativo) setCarregando(false);
+      });
+
+    return () => {
+      ativo = false;
+    };
+  }, [professor, carregar]);
 
   const abrirModal = (questao = null) => {
     if (questao) {
@@ -132,7 +144,8 @@ export default function PaginaGestaoQuestoes({ professor }) {
       }
 
       setExibirModal(false);
-      await carregar();
+      const questoesAtualizadas = await carregar();
+      setQuestoes(questoesAtualizadas || []);
     } catch (err) {
       setErro(err.message || 'Erro ao salvar questão');
     } finally {
@@ -145,7 +158,7 @@ export default function PaginaGestaoQuestoes({ professor }) {
 
     try {
       setErro(null);
-      await deletar(id, professor.id);
+      await deletar(id);
       await carregar();
     } catch (err) {
       setErro(err.message || 'Erro ao deletar questão');
@@ -204,10 +217,10 @@ export default function PaginaGestaoQuestoes({ professor }) {
               </div>
               <div className={styles.card_footer}>
                 <button onClick={() => abrirModal(q)} className={styles.botao_editar}>
-                  ✏️ Editar
+                  <Pencil size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} /> Editar
                 </button>
                 <button onClick={() => apagarQuestao(q.id)} className={styles.botao_deletar}>
-                  🗑️ Deletar
+                  <Trash2 size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} /> Deletar
                 </button>
               </div>
             </div>
@@ -220,7 +233,7 @@ export default function PaginaGestaoQuestoes({ professor }) {
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modal_header}>
               <h2>{editando ? 'Editar Questão' : 'Criar Nova Questão'}</h2>
-              <button onClick={fecharModal} className={styles.modal_close}>✕</button>
+              <button onClick={fecharModal} className={styles.modal_close}><X size={16} /></button>
             </div>
 
             <div className={styles.modal_body}>

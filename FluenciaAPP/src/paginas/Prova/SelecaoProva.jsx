@@ -1,9 +1,8 @@
-import React from 'react';
 import { ProvaInicial } from './ProvaInicial';
 import { ProvaProgressao } from './ProvaProgressao';
 
 /**
- * ✨ FL-004: Componente inteligente que seleciona qual prova exibir
+ * FL-004: Componente inteligente que seleciona qual prova exibir
  * - Se JaFezDiagnostico = false → Prova Diagnóstica (60 Q mistas)
  * - Se JaFezDiagnostico = true → Prova Progressão (20 Q nível atual)
  */
@@ -13,7 +12,7 @@ export function SelecaoProva({ aluno, onProvaCompleta }) {
   }
 
   // Primeira vez: exibir diagnóstico
-  if (!aluno.JaFezDiagnostico) {
+  if (!(aluno.JaFezDiagnostico ?? aluno.jaFezDiagnostico)) {
     return <ProvaInicial alunoId={aluno.id} onProvaCompleta={onProvaCompleta} />;
   }
 

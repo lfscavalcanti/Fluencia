@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { Music, CheckCircle2, Lightbulb } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { provaService } from '../../services/prova';
 import styles from './Prova.module.css';
 
 /**
- * ✨ FL-004: Prova Diagnóstica - 60 questões mistas (diagnóstico)
+ * FL-004: Prova Diagnóstica - 60 questões mistas (diagnóstico)
  * - 10 questões de cada nível (A1-C2)
  * - Aleatórias
  * - Resultado identifica nível do aluno
@@ -14,9 +15,13 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
   const [loading, setLoading] = useState(true);
   const [enviando, setEnviando] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const alunoIdCarregado = useRef(null);
 
   // Carregar prova diagnóstica
   useEffect(() => {
+    if (alunoIdCarregado.current === alunoId) return;
+    alunoIdCarregado.current = alunoId;
+
     const carregar = async () => {
       try {
         const provaData = await provaService.criarProvaDiagnostica(alunoId);
@@ -30,10 +35,10 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
     carregar();
   }, [alunoId]);
 
-  const handleRespostaSelecionada = (questaoId, respostaId) => {
+  const handleRespostaSelecionada = (questaoId, opcao) => {
     setRespostas(prev => ({
       ...prev,
-      [questaoId]: respostaId
+      [questaoId]: opcao
     }));
   };
 
@@ -52,8 +57,11 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
   const handleEnviar = async () => {
     setEnviando(true);
     try {
-      const respostaIds = Object.values(respostas);
-      const resultado = await provaService.finalizarProva(prova.id, respostaIds);
+      const respostasEnviadas = Object.entries(respostas).map(([questaoId, opcaoEscolhida]) => ({
+        questaoId: Number(questaoId),
+        opcaoEscolhida
+      }));
+      const resultado = await provaService.finalizarProva(prova.id, respostasEnviadas);
       
       // Callback com resultado
       if (onProvaCompleta) {
@@ -77,7 +85,7 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2>🎵 Prova Diagnóstica</h2>
+        <h2><Music size={20} style={{ verticalAlign: 'middle', marginRight: 8 }} />Prova Diagnóstica</h2>
         <p className={styles.subtitle}>Vamos identificar seu nível de inglês</p>
         <p className={styles.info}>Esta prova avalia seus conhecimentos em todos os níveis (A1-C2)</p>
       </div>
@@ -96,21 +104,25 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
 
           <div className={styles.opcoes}>
             {[
-              { id: questaoAtual.id * 4 + 1, texto: questaoAtual.opcaoA, label: 'A' },
-              { id: questaoAtual.id * 4 + 2, texto: questaoAtual.opcaoB, label: 'B' },
-              { id: questaoAtual.id * 4 + 3, texto: questaoAtual.opcaoC, label: 'C' },
-              { id: questaoAtual.id * 4 + 4, texto: questaoAtual.opcaoD, label: 'D' }
+              { opcao: 'A', texto: questaoAtual.opcaoA },
+              { opcao: 'B', texto: questaoAtual.opcaoB },
+              { opcao: 'C', texto: questaoAtual.opcaoC },
+              { opcao: 'D', texto: questaoAtual.opcaoD },
+              { opcao: 'E', texto: questaoAtual.opcaoE || 'Não sei responder' }
             ].map(opcao => (
-              <label key={opcao.id} className={styles.opcao}>
+              <label
+                key={opcao.opcao}
+                className={`${styles.opcao} ${opcao.opcao === 'E' ? styles.opcaoE : ''}`}
+              >
                 <input
                   type="radio"
                   name={`questao-${questaoAtual.id}`}
-                  value={opcao.id}
-                  checked={respostas[questaoAtual.id] === opcao.id}
-                  onChange={() => handleRespostaSelecionada(questaoAtual.id, opcao.id)}
+                  value={opcao.opcao}
+                  checked={respostas[questaoAtual.id] === opcao.opcao}
+                  onChange={() => handleRespostaSelecionada(questaoAtual.id, opcao.opcao)}
                 />
                 <span className={styles.opcaoLabel}>
-                  <strong>{opcao.label})</strong> {opcao.texto}
+                  <strong>{opcao.opcao})</strong> {opcao.texto}
                 </span>
               </label>
             ))}
@@ -134,16 +146,16 @@ export function ProvaInicial({ alunoId, onProvaCompleta }) {
         ) : (
           <button
             onClick={handleEnviar}
-            disabled={enviando || respostasPreenchidas === 0}
+            disabled={enviando || respostasPreenchidas !== prova.questoes.length}
             className={styles.btnPrimario}
           >
-            {enviando ? 'Enviando...' : '✅ Enviar Prova'}
+            {enviando ? 'Enviando...' : <><CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Enviar Prova</>}
           </button>
         )}
       </div>
 
       <p className={styles.dica}>
-        💡 Responda todas as questões para concluir a prova
+        <Lightbulb size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Responda todas as questões para concluir a prova
       </p>
     </div>
   );

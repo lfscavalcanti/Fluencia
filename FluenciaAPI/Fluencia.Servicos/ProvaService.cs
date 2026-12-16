@@ -1,46 +1,50 @@
 using FluenciaAPI.Dominio;
-using Fluencia.Repositorio;
 using Fluencia.Repositorio.Interfaces;
 using Fluencia.Servicos.Interfaces;
 
 namespace Fluencia.Servicos
 {
-    /// <summary>
-    /// ✨ FL-004: Implementação de Prova com lógica de Diagnóstico e Progressão
-    /// </summary>
     public class ProvaService : IProvaService
     {
         private readonly IQuestaoRepositorio _questaoRepo;
-        // ⚠️ TODO: Adicionar IAlunoRepositorio, IResultadoRepositorio, ICertificadoService
-        // Por enquanto, versão simplificada
+        private readonly IAlunoRepositorio _alunoRepo;
+        private readonly IProvaRepositorio _provaRepo;
+        private readonly IResultadoRepositorio _resultadoRepo;
+        private readonly IRespostaRepositorio _respostaRepo;
+        private readonly ICertificadoService _certificadoService;
 
         public ProvaService(
-            IQuestaoRepositorio questaoRepo)
+            IQuestaoRepositorio questaoRepo,
+            IAlunoRepositorio alunoRepo,
+            IProvaRepositorio provaRepo,
+            IResultadoRepositorio resultadoRepo,
+            IRespostaRepositorio respostaRepo,
+            ICertificadoService certificadoService)
         {
             _questaoRepo = questaoRepo;
+            _alunoRepo = alunoRepo;
+            _provaRepo = provaRepo;
+            _resultadoRepo = resultadoRepo;
+            _respostaRepo = respostaRepo;
+            _certificadoService = certificadoService;
         }
 
-        /// <summary>
-        /// Sub-etapa 7.3a: Criar Prova Diagnóstica (60 Q mistas)
-        /// </summary>
         public async Task<Prova> CriarProvaDiagnostica(int alunoId, CancellationToken cancellationToken = default)
         {
-            // ⚠️ TODO: Validar aluno com IAlunoRepositorio
-            
-            // Buscar 10 questões de cada nível (60 total)
-            var niveis = new[] { "A1", "A2", "B1", "B2", "C1", "C2" };
+            var aluno = await _alunoRepo.BuscarPorId(alunoId);
+            if (aluno == null)
+                throw new ArgumentException("Aluno não encontrado.");
+            if (aluno.JaFezDiagnostico)
+                throw new InvalidOperationException("Aluno já fez o diagnóstico.");
+
             var questoes = new List<Questao>();
-
-            foreach (var nivel in niveis)
+            foreach (var nivel in new[] { "A1", "A2", "B1", "B2", "C1", "C2" })
             {
-                var q = await _questaoRepo.BuscarPorNivel(nivel, 10, cancellationToken);
-                if (q.Count < 10)
-                    throw new InvalidOperationException($"Apenas {q.Count} questões disponíveis para {nivel} (mínimo: 10)");
-                questoes.AddRange(q);
+                var questoesNivel = await _questaoRepo.BuscarPorNivel(nivel, 10, cancellationToken);
+                if (questoesNivel.Count < 10)
+                    throw new InvalidOperationException($"Apenas {questoesNivel.Count} questões disponíveis para {nivel}.");
+                questoes.AddRange(questoesNivel);
             }
-
-            // Embaralhar questões
-            questoes = questoes.OrderBy(_ => Guid.NewGuid()).ToList();
 
             var prova = new Prova
             {
@@ -49,76 +53,142 @@ namespace Fluencia.Servicos
                 NivelProva = "Mista",
                 QuantidadeQuestoes = questoes.Count,
                 DataCriacao = DateTime.Now,
-                Questoes = questoes
+                Questoes = questoes.OrderBy(_ => Guid.NewGuid()).ToList()
             };
+            prova.QuantidadeQuestoes = prova.Questoes.Count;
 
+            await _provaRepo.Adicionar(prova);
             return prova;
         }
 
-        /// <summary>
-        /// Sub-etapa 7.3b: Criar Prova de Progressão (20 Q nível atual)
-        /// </summary>
         public async Task<Prova> CriarProvaProgressao(int alunoId, CancellationToken cancellationToken = default)
         {
-            // ⚠️ TODO: Validar aluno e verificar JaFezDiagnostico com IAlunoRepositorio
-            
-            var nivelAtual = "A1"; // ⚠️ TODO: buscar do aluno
-            
-            // Buscar 20 questões do nível atual
-            var questoes = await _questaoRepo.BuscarPorNivel(nivelAtual, 20, cancellationToken);
-            
-            if (questoes.Count < 20)
-                throw new InvalidOperationException($"Apenas {questoes.Count} questões disponíveis para {nivelAtual} (mínimo: 20)");
+            var aluno = await _alunoRepo.BuscarPorId(alunoId);
+            if (aluno == null)
+                throw new ArgumentException("Aluno não encontrado.");
+            if (!aluno.JaFezDiagnostico)
+                throw new InvalidOperationException("Aluno precisa concluir o diagnóstico primeiro.");
 
-            // Embaralhar
-            questoes = questoes.OrderBy(_ => Guid.NewGuid()).ToList();
+            var nivelAtual = aluno.NivelAtual;
+            var questoes = await _questaoRepo.BuscarPorNivel(nivelAtual, 20, cancellationToken);
+            if (questoes.Count < 20)
+                throw new InvalidOperationException($"Apenas {questoes.Count} questões disponíveis para {nivelAtual}.");
 
             var prova = new Prova
             {
                 AlunoId = alunoId,
                 TipoProva = "Progressao",
                 NivelProva = nivelAtual,
-                QuantidadeQuestoes = questoes.Count,
+                QuantidadeQuestoes = 20,
                 DataCriacao = DateTime.Now,
-                Questoes = questoes
+                Questoes = questoes.OrderBy(_ => Guid.NewGuid()).ToList()
             };
 
+            await _provaRepo.Adicionar(prova);
             return prova;
         }
 
-        /// <summary>
-        /// Sub-etapa 7.3c: Finalizar Prova e Calcular Resultado + Lógica de Nível
-        /// </summary>
-        public async Task<Resultado> FinalizarProva(int provaId, List<int> respostaIds, CancellationToken cancellationToken = default)
+        public async Task<Resultado> FinalizarProva(int provaId, Dictionary<int, char> respostas, CancellationToken cancellationToken = default)
         {
-            // ⚠️ TODO: Buscar Prova por ID (precisa IProvaRepositorio)
-            // ⚠️ TODO: Validar respostas e contar acertos
-            
-            if (respostaIds == null || respostaIds.Count == 0)
-                throw new ArgumentException("Nenhuma resposta fornecida");
+            var prova = await _provaRepo.BuscarPorId(provaId);
+            if (prova == null)
+                throw new ArgumentException("Prova não encontrada.");
 
-            // Contar acertos (placeholder)
-            var acertos = respostaIds.Count / 2;
-            var percentual = (acertos * 100) / respostaIds.Count;
+            var aluno = await _alunoRepo.BuscarPorId(prova.AlunoId);
+            if (aluno == null)
+                throw new ArgumentException("Aluno não encontrado.");
 
-            // PLACEHOLDER - será refinado com IProvaRepositorio
+            if (respostas == null || respostas.Count == 0)
+                throw new ArgumentException("Nenhuma resposta fornecida.");
+            if (respostas.Count != prova.QuantidadeQuestoes)
+                throw new ArgumentException($"A prova exige {prova.QuantidadeQuestoes} respostas.");
+
+            var acertos = 0;
+            foreach (var item in respostas)
+            {
+                var questao = await _questaoRepo.BuscarPorId(item.Key);
+                if (questao == null)
+                    continue;
+
+                var opcao = char.ToUpperInvariant(item.Value);
+                var acertou = opcao != 'E' && opcao == char.ToUpperInvariant(questao.RespostaCorreta);
+                if (acertou)
+                    acertos++;
+
+                await _respostaRepo.Adicionar(new Resposta
+                {
+                    AlunoId = prova.AlunoId,
+                    QuestaoId = questao.Id,
+                    OpcaoEscolhida = opcao,
+                    NãoSei = opcao == 'E',
+                    Acertou = acertou
+                });
+            }
+
+            var total = respostas.Count;
+            var percentual = total == 0 ? 0 : (acertos * 100) / total;
+            var nivelAntes = aluno.NivelAtual;
+            var avancou = false;
+            var proximoNivel = (string?)null;
+
+            if (prova.TipoProva == "Diagnostica")
+            {
+                var nivelIdentificado = IdentificarNivelPorPercentual(percentual);
+                aluno.NivelDiagnostico = nivelIdentificado;
+                aluno.NivelAtual = nivelIdentificado;
+                aluno.JaFezDiagnostico = true;
+                aluno.DataDiagnostico = DateTime.Now;
+                proximoNivel = nivelIdentificado;
+            }
+            else
+            {
+                if (percentual >= 80)
+                {
+                    proximoNivel = ProximoNivel(nivelAntes);
+                    if (proximoNivel != nivelAntes)
+                    {
+                        aluno.NivelAtual = proximoNivel;
+                        avancou = true;
+                    }
+                }
+            }
+
+            await _alunoRepo.Atualizar(aluno);
+
             var resultado = new Resultado
             {
-                AlunoId = 1, // ⚠️ TODO: vir do JWT
-                Percentual = percentual,
+                AlunoId = prova.AlunoId,
+                NivelIdentificado = prova.TipoProva == "Diagnostica"
+                    ? aluno.NivelDiagnostico ?? aluno.NivelAtual
+                    : nivelAntes,
+                TopicosDominados = "[]",
+                TopicosPendentes = "[]",
+                PlanoEstudos = string.Empty,
                 DataAvaliacao = DateTime.Now,
-                NivelIdentificado = "A1"  // TODO: será calculado
+                Percentual = percentual,
+                Acertos = acertos,
+                TotalQuestoes = total,
+                TipoProva = prova.TipoProva,
+                ProximoNivel = proximoNivel,
+                AvancouNivel = avancou
             };
+
+            await _resultadoRepo.Adicionar(resultado);
+
+            if (avancou)
+            {
+                resultado.NivelIdentificado = nivelAntes;
+                await _certificadoService.GerarCertificado(resultado.Id);
+            }
+
+            prova.DataFinalizacao = DateTime.Now;
+            await _provaRepo.Atualizar(prova);
 
             return resultado;
         }
 
-        /// <summary>
-        /// Helper: Identificar nível por percentual (diagnóstico)
-        /// </summary>
-        private string IdentificarNivelPorPercentual(int percentual)
+        private static string IdentificarNivelPorPercentual(int percentual)
         {
-            // Lógica: média simples de desempenho por nível
             if (percentual < 20) return "A1";
             if (percentual < 35) return "A2";
             if (percentual < 50) return "B1";
@@ -127,17 +197,14 @@ namespace Fluencia.Servicos
             return "C2";
         }
 
-        /// <summary>
-        /// Helper: Próximo nível na sequência CEFR
-        /// </summary>
-        private string ProximoNivel(string nivelAtual) => nivelAtual switch
+        private static string ProximoNivel(string nivelAtual) => nivelAtual switch
         {
             "A1" => "A2",
             "A2" => "B1",
             "B1" => "B2",
             "B2" => "C1",
             "C1" => "C2",
-            "C2" => "C2",  // Já no máximo
+            "C2" => "C2",
             _ => "A1"
         };
     }

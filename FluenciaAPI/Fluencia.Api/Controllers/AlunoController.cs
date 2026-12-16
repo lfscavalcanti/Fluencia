@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FluenciaAPI.Dominio;
 using Fluencia.Api.Models;
@@ -10,6 +11,7 @@ namespace Fluencia.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [AutoValidateAntiforgeryToken]
     public class AlunoController : ControllerBase
     {
         private readonly IAlunoRepositorio _alunoRepositorio;
@@ -20,8 +22,8 @@ namespace Fluencia.Api.Controllers
         }
 
         // POST api/aluno/cadastrar
-                // POST api/aluno/cadastrar
         [HttpPost("cadastrar")]
+        [AllowAnonymous]
         public async Task<IActionResult> Cadastrar([FromBody] CadastrarAlunoModel model)
         {
             if (string.IsNullOrWhiteSpace(model.Nome) || string.IsNullOrWhiteSpace(model.Email))
@@ -51,9 +53,21 @@ namespace Fluencia.Api.Controllers
             return Ok(aluno);
         }
 
+        [HttpGet("buscar-por-email")]
+        [AllowAnonymous]
+        public async Task<IActionResult> BuscarPorEmail([FromQuery] string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return BadRequest("E-mail é obrigatório.");
+
+            var aluno = await _alunoRepositorio.BuscarPorEmail(email);
+            return aluno == null ? NotFound("Nenhum aluno encontrado com este e-mail.") : Ok(aluno);
+        }
+
         // GET api/aluno/listar
         [HttpGet]
         [Route("listar")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ListarTodos()
         {
             try
@@ -70,6 +84,7 @@ namespace Fluencia.Api.Controllers
         // GET api/aluno/obter/{id}
         [HttpGet]
         [Route("obter/{id}")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ObterPorId(int id)
         {
             try
@@ -93,6 +108,7 @@ namespace Fluencia.Api.Controllers
         // PUT api/aluno/atualizar-email
         [HttpPut]
         [Route("atualizar-email")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> AtualizarEmail(int id, [FromBody] string novoEmail)
         {
             try
@@ -109,6 +125,7 @@ namespace Fluencia.Api.Controllers
         // GET api/aluno/view
         [HttpGet]
         [Route("view")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ListarViaView()
         {
             try
@@ -125,6 +142,7 @@ namespace Fluencia.Api.Controllers
         // GET api/aluno/nome-funcao/{id}
         [HttpGet]
         [Route("nome-funcao/{id}")]
+        [Authorize(Policy = "ProfessorComSenhaAtualizada")]
         public async Task<IActionResult> ObterNomeFuncao(int id)
         {
             try

@@ -2,7 +2,7 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 30px 20px;
-  font-family: Arial, sans-serif;
+  font-family: inherit;
 }
 
 .header {
@@ -15,15 +15,15 @@
 }
 
 .header h1 {
-  font-size: 28px;
-  color: #4a1525;
+  font-size: 24px;
+  color: var(--color-text-dark);
   margin: 0;
 }
 
 .botao_atualizar {
   padding: 10px 20px;
-  background-color: #581c2b;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -33,7 +33,7 @@
 }
 
 .botao_atualizar:hover:not(:disabled) {
-  opacity: 0.9;
+  background-color: var(--color-primary-dark);
 }
 
 .botao_atualizar:disabled {
@@ -70,8 +70,8 @@
 }
 
 .card {
-  background-color: #ffffff;
-  border: 1px solid #ede3d8;
+  background-color: var(--color-neutral-light);
+  border: 1px solid var(--color-neutral-dark);
   border-radius: 12px;
   padding: 25px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -88,7 +88,7 @@
 
 .card_header h2 {
   font-size: 20px;
-  color: #4a1525;
+  color: var(--color-text-dark);
   margin: 0 0 4px 0;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .badge_nivel {
-  background-color: #581c2b;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
   border-radius: 8px;
   padding: 10px 16px;
   display: flex;
@@ -111,6 +111,21 @@
 .badge_nivel span {
   font-size: 20px;
   font-weight: bold;
+}
+
+.resultadoResumo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  color: var(--color-text-dark);
+  font-size: 14px;
+}
+
+.resultadoResumo strong {
+  color: var(--color-primary);
+  font-size: 18px;
 }
 
 .comparacao {
@@ -161,15 +176,15 @@
 }
 
 .painel {
-  background-color: #faf6f0;
+  background-color: var(--color-neutral);
   border-radius: 8px;
   padding: 15px;
-  border: 1px solid #ede3d8;
+  border: 1px solid var(--color-neutral-dark);
 }
 
 .painel h4 {
   font-size: 13px;
-  color: #4a1525;
+  color: var(--color-text-dark);
   margin: 0 0 10px 0;
   font-weight: bold;
 }
@@ -214,7 +229,7 @@
   }
 
   .header h1 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .botao_atualizar {

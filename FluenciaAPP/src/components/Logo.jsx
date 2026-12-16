@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './Logo.module.css';
 
 export function Logo() {
@@ -8,7 +7,6 @@ export function Logo() {
         src="/src/assets/images/art-manha-logo.png" 
         alt="ART MANHA - Escola de Música e Idiomas" 
         className={styles.logoImage}
-        title="ART MANHA - Sinais de Canto"
       />
     </div>
   );

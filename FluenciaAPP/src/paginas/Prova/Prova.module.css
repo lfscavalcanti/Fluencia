@@ -1,4 +1,4 @@
-/* ✨ FL-004: Estilos para componentes de Prova (Diagnóstico + Progressão) */
+/* FL-004: Estilos para componentes de Prova (Diagnóstico + Progressão) */
 
 .container {
   background-color: var(--color-neutral);
@@ -17,13 +17,13 @@
 
 .header h2 {
   color: var(--color-primary);
-  font-size: 28px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
 .subtitle {
   color: var(--color-text-dark);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   margin-bottom: 8px;
 }
@@ -104,6 +104,12 @@
 .opcao:hover {
   background-color: var(--color-accent-light);
   border-color: var(--color-primary);
+}
+
+.opcaoE,
+.opcaoE:hover {
+  background-color: var(--color-warning-light);
+  border-color: var(--color-warning);
 }
 
 .opcao input[type="radio"] {
@@ -219,13 +225,13 @@
 
 .sucesso {
   color: var(--color-success);
-  font-size: 36px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
 .alerta {
   color: var(--color-warning);
-  font-size: 36px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
@@ -375,6 +381,26 @@
   margin-top: 12px;
 }
 
+.erroCertificados {
+  color: var(--color-error);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.proximoPasso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.proximoPasso p {
+  margin: 0;
+  color: var(--color-text-dark);
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .container {
@@ -396,6 +422,10 @@
     font-size: 14px;
   }
 
+  .proximoPasso .btnPrimario {
+    width: 100%;
+  }
+
   .resultadoBox {
     padding: 24px;
   }
@@ -411,11 +441,11 @@
   }
 
   .header h2 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .subtitle {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .questaoNumero,

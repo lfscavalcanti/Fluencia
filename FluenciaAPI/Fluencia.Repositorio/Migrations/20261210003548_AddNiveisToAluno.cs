@@ -34,7 +34,7 @@ namespace Fluencia.Repositorio.Migrations
                 table: "Alunos",
                 type: "nvarchar(max)",
                 nullable: false,
-                defaultValue: "");
+                defaultValue: "A1");
 
             migrationBuilder.AddColumn<string>(
                 name: "NivelDiagnostico",

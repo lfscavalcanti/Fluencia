@@ -1,27 +1,27 @@
 # FL-004: Plano de Implementação
 
 **Data:** 09 de Dezembro de 2026  
-**Status:** 🔄 EM PROGRESSO (Etapa 6/10)
+**Status:**  EM PROGRESSO (Etapa 6/10)
 
 ---
 
-## 📋 Plano Resumido
+## Plano Resumido
 
 | Sub-etapa | Atividade | Tempo | Status |
 |-----------|-----------|-------|--------|
-| 7.1 | Backend: Entidades (Aluno + Prova) | 15 min | ⏳ |
-| 7.2 | Backend: Repositório (BuscarPorNivel) | 20 min | ⏳ |
-| 7.3 | Backend: Service (ProvaService) | 45 min | ⏳ |
-| 7.4 | Backend: Controller (ProvaController) | 25 min | ⏳ |
-| 7.5 | Backend: Migration + DB | 15 min | ⏳ |
-| 7.6 | Frontend: colors.css + Logo | 20 min | ⏳ |
-| 7.7 | Frontend: Componentes Prova (5 arquivos) | 60 min | ⏳ |
-| 7.8 | Frontend: Integração App.jsx | 15 min | ⏳ |
-| **Total (Etapa 7)** | **Implementação** | **~215 min (3h 35min)** | ⏳ |
+| 7.1 | Backend: Entidades (Aluno + Prova) | 15 min | [PENDENTE] |
+| 7.2 | Backend: Repositório (BuscarPorNivel) | 20 min | [PENDENTE] |
+| 7.3 | Backend: Service (ProvaService) | 45 min | [PENDENTE] |
+| 7.4 | Backend: Controller (ProvaController) | 25 min | [PENDENTE] |
+| 7.5 | Backend: Migration + DB | 15 min | [PENDENTE] |
+| 7.6 | Frontend: colors.css + Logo | 20 min | [PENDENTE] |
+| 7.7 | Frontend: Componentes Prova (5 arquivos) | 60 min | [PENDENTE] |
+| 7.8 | Frontend: Integração App.jsx | 15 min | [PENDENTE] |
+| **Total (Etapa 7)** | **Implementação** | **~215 min (3h 35min)** | [PENDENTE] |
 
 ---
 
-## 🔧 Sub-etapa 7.1: Entidades (Aluno + Prova)
+## Sub-etapa 7.1: Entidades (Aluno + Prova)
 
 ### Aluno.cs - Adicionar 4 campos
 
@@ -71,7 +71,7 @@ public int QuantidadeQuestoes { get; set; }
 
 ---
 
-## 🔧 Sub-etapa 7.2: Repositório - BuscarPorNivel
+## Sub-etapa 7.2: Repositório - BuscarPorNivel
 
 ### IQuestaoRepositorio.cs - Adicionar assinatura
 
@@ -113,7 +113,7 @@ public async Task<List<Questao>> BuscarPorNivel(string nivel, int quantidade, Ca
 
 ---
 
-## 🔧 Sub-etapa 7.3: Service - ProvaService
+## Sub-etapa 7.3: Service - ProvaService
 
 ### IProvaService.cs - Criar interface
 
@@ -301,7 +301,7 @@ namespace FluenciaAPI.Servicos
 
 ---
 
-## 🔧 Sub-etapa 7.4: Controller - ProvaController
+## Sub-etapa 7.4: Controller - ProvaController
 
 ### ProvaController.cs - Criar com 3 endpoints
 
@@ -375,7 +375,7 @@ namespace FluenciaAPI.Api.Models
 
 ---
 
-## 🔧 Sub-etapa 7.5: Migration + Database
+## Sub-etapa 7.5: Migration + Database
 
 ### Criar Migration
 
@@ -409,7 +409,7 @@ builder.Services.AddScoped<IProvaService, ProvaService>();
 
 ---
 
-## 🎨 Sub-etapa 7.6: Frontend - Cores + Logo
+## Sub-etapa 7.6: Frontend - Cores + Logo
 
 ### Importar colors.css global
 
@@ -436,7 +436,9 @@ import { Logo } from './components/Logo';
 
 ---
 
-## 🎨 Sub-etapa 7.7: Frontend - Componentes Prova (5 arquivos)
+## Sub-etapa 7.7: Frontend - Componentes Prova (5 arquivos)
+
+Os ícones devem ser componentes SVG de `lucide-react` (por exemplo, `Music`, `PartyPopper`, `AlertTriangle`, `Award` e `Download`), separados dos rótulos textuais. Não incluir caracteres pictográficos em mensagens.
 
 ### 1. SelecaoProva.jsx (Lógica)
 
@@ -474,7 +476,7 @@ export function ProvaInicial({ alunoId }) {
 
   return (
     <div className={styles.container}>
-      <h2>🎵 Prova Diagnóstica - Conhecer seu Nível</h2>
+      <h2>Prova Diagnóstica - Conhecer seu Nível</h2>
       <p className={styles.info}>Esta prova avalia seus conhecimentos em todos os níveis</p>
       <div className={styles.prova}>
         {prova.questoes?.map((q, i) => (
@@ -508,7 +510,7 @@ export function ProvaProgressao({ alunoId }) {
 
   return (
     <div className={styles.container}>
-      <h2>🎵 Prova {prova.nivelProva}</h2>
+      <h2>Prova {prova.nivelProva}</h2>
       <p>Responda as 20 questões para avançar</p>
       {/* Similar a ProvaInicial */}
     </div>
@@ -526,7 +528,7 @@ export function ResultadoProva({ resultado, prova, aluno }) {
 
   return (
     <div className={styles.resultado}>
-      <h2>{passou ? '🎉 Parabéns!' : '⚠️ Quase lá'}</h2>
+      <h2>{passou ? 'Parabéns!' : 'Quase lá'}</h2>
       <p className={styles.percentual}>{resultado.percentual}%</p>
       <p className={styles.message}>
         {passou 
@@ -534,7 +536,7 @@ export function ResultadoProva({ resultado, prova, aluno }) {
           : `Continue em ${aluno.nivelAtual}`}
       </p>
       {passou && prova.tipo === 'Progressao' && (
-        <button className={styles.btnPrimary}>📥 Download Certificado</button>
+        <button className={styles.btnPrimary}>Download Certificado</button>
       )}
     </div>
   );
@@ -549,7 +551,7 @@ import styles from './Prova.module.css';
 export function IndicadorNivel({ nivel, certificados }) {
   return (
     <div className={styles.indicador}>
-      <h3>🎵 NÍVEL ATUAL: <span className={styles.nivel}>{nivel}</span></h3>
+      <h3>NÍVEL ATUAL: <span className={styles.nivel}>{nivel}</span></h3>
       <p>Certificados: {certificados.length} ({certificados.join(', ')})</p>
     </div>
   );
@@ -677,7 +679,7 @@ export const provaService = {
 
 ---
 
-## 🔗 Sub-etapa 7.8: Integração App.jsx
+## Sub-etapa 7.8: Integração App.jsx
 
 **Arquivo:** `src/App.jsx`
 
@@ -711,7 +713,7 @@ import { IndicadorNivel } from './paginas/Prova/IndicadorNivel';
 
 ---
 
-## ✅ Critérios de Saída (Etapa 7)
+## Critérios de Saída (Etapa 7)
 
 - [ ] `dotnet build`: 0 erros
 - [ ] `npm run build`: 0 erros
@@ -725,6 +727,6 @@ import { IndicadorNivel } from './paginas/Prova/IndicadorNivel';
 ---
 
 **Documento:** 06-plan.md (FL-004)  
-**Status:** ✅ COMPLETO
+**Status:** [OK] COMPLETO
 
 **Próxima:** Etapa 7 (Execução) - 3h 35min de codificação

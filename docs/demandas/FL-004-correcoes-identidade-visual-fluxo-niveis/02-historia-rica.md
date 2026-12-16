@@ -2,10 +2,12 @@
 
 ---
 
-## 🎭 Personagem 1: Maria (Aluna Nova)
+## Personagem 1: Maria (Aluna Nova)
 
 **Situação:**
 Maria se cadastra em ART MANHA. É sua primeira vez.
+
+**Padrão de interface:** Ícones devem ser componentes SVG de `lucide-react`, separados das mensagens. Os textos abaixo não incluem caracteres pictográficos.
 
 **Fluxo ERRADO (atual):**
 ```
@@ -18,39 +20,39 @@ Cadastro → Clica "Fazer Prova" → Vê questões de A1, A2, B1 (mistas)
 
 **Fluxo CORRETO (desejado):**
 ```
-Cadastro → Painel mostra: "🎵 Começar - Prova Diagnóstica"
+Cadastro → Painel mostra: "Começar - Prova Diagnóstica"
 → Clica → Prova com 60 questões (10 de cada nível)
-→ Resultado: 72% → Nível identificado: A1 ✅
-→ Painel mostra: "Bem-vindo! Você está em 🎵 NÍVEL A1"
+→ Resultado: 72% → Nível identificado: A1
+→ Painel mostra: "Bem-vindo! Você está em NÍVEL A1"
 → Próxima prova será "APENAS A1" (20 questões)
-→ Consegue 85% em A1 → "Parabéns! Certificado A1 conquistado 🏆"
+→ Consegue 85% em A1 → "Parabéns! Certificado A1 conquistado"
 → "Próximo: A2 (clique para começar)"
 ```
 
 ---
 
-## 🎭 Personagem 2: João (Aluno Avançado)
+## Personagem 2: João (Aluno Avançado)
 
 **Situação:**
 João já fez 2 níveis (A1 e A2). Quer fazer B1.
 
 **Fluxo CORRETO:**
 ```
-Login → Painel mostra: "🎵 NÍVEL ATUAL: A2"
+Login → Painel mostra: "NÍVEL ATUAL: A2"
 → Pode fazer prova A2 (mesmo nível) ou avançar para B1
 → Clica "Avançar para B1"
 → Prova com 20 questões APENAS B1
 → Consegue 78% → Não passou (< 80%)
 → Painel: "Quase lá! Continue em B1"
 → Próxima tentativa...
-→ Consegue 82% → Passou! ✅
-→ "🏆 Certificado B1 conquistado!"
+→ Consegue 82% → Passou
+→ "Certificado B1 conquistado"
 → Painel: "NÍVEL ATUAL: B1"
 ```
 
 ---
 
-## 🎨 Personagem 3: Designer (Sistema Visual)
+## Personagem 3: Designer (Sistema Visual)
 
 **Situação:**
 Todas as telas do ART MANHA precisam ter identidade consistente.
@@ -60,8 +62,8 @@ Todas as telas do ART MANHA precisam ter identidade consistente.
 Header:
 ┌─────────────────────────────────────┐
 │ [Logo ART MANHA]  SINAIS DE CANTO  │
-│  🎵 Bem-vindo, Maria!              │
-│  Nível Atual: A1 🎵                │
+│  Bem-vindo, Maria!                 │
+│  Nível Atual: A1                   │
 └─────────────────────────────────────┘
 
 Main (com paleta):
@@ -69,8 +71,8 @@ Main (com paleta):
 │ Fundo: Bege #F5E6D3                 │
 │ Botões: Marrom #7A2F2F              │
 │ Títulos: Preto + suave nota musical │
-│ [🎵 Começar Prova A1]  (marrom)     │
-│ [⟳ Histórico]          (bege)       │
+│ [Começar Prova A1]     (marrom)     │
+│ [Histórico]             (bege)       │
 └─────────────────────────────────────┘
 
 Footer:
@@ -82,14 +84,14 @@ Footer:
 
 ---
 
-## 📱 Jornadas Visuais Completas
+## Jornadas Visuais Completas
 
 ### Jornada 1: Primeira Vez (Maria)
 
 **Tela 1: Home Pós-Cadastro**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA - SINAIS DE CANTO        ║
+║ ART MANHA - SINAIS DE CANTO         ║
 ║ Bem-vindo, Maria!                      ║
 ╠════════════════════════════════════════╣
 ║                                        ║
@@ -98,7 +100,7 @@ Footer:
 ║  Começaremos com um DIAGNÓSTICO para  ║
 ║  identificar seu nível de inglês.     ║
 ║                                        ║
-║          [🎵 Começar Diagnóstico]     ║
+║          [Começar Diagnóstico]      ║
 ║                                        ║
 ╚════════════════════════════════════════╝
 
@@ -106,13 +108,13 @@ Cores:
 - Background: #F5E6D3 (bege)
 - Botão: #7A2F2F (marrom)
 - Texto: #333333 (preto)
-- Ícone: 🎵 (sutil no background)
+- Ícone musical: componente SVG decorativo, sem compor o texto
 ```
 
 **Tela 2: Prova Diagnóstica**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA                           ║
+║ ART MANHA                            ║
 ║ PROVA DIAGNÓSTICA - Sua 1ª Avaliação ║
 ╠════════════════════════════════════════╣
 ║                                        ║
@@ -134,11 +136,11 @@ Cores:
 **Tela 3: Resultado Diagnóstico**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA                           ║
+║ ART MANHA                            ║
 ║ SEU NÍVEL FOI IDENTIFICADO             ║
 ╠════════════════════════════════════════╣
 ║                                        ║
-║          🎵 NÍVEL: A1 🎵              ║
+║          NÍVEL: A1                   ║
 ║                                        ║
 ║      Você acertou 72% das questões    ║
 ║                                        ║
@@ -150,7 +152,7 @@ Cores:
 ║   • Atinja 80% para avançar           ║
 ║   • Conquiste seu Certificado A1      ║
 ║                                        ║
-║      [🎵 Começar Nível A1]            ║
+║      [Começar Nível A1]              ║
 ║                                        ║
 ╚════════════════════════════════════════╝
 ```
@@ -162,11 +164,11 @@ Cores:
 **Tela 1: Painel com Indicador de Nível**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA                           ║
+║ ART MANHA                            ║
 ║ Bem-vindo, João!                       ║
 ╠════════════════════════════════════════╣
 ║                                        ║
-║  NÍVEL ATUAL: 🎵 A2 🎵               ║
+║  NÍVEL ATUAL: A2                     ║
 ║  Certificados: 2 (A1, A2)             ║
 ║                                        ║
 ║  ┌────────────────────────────────┐  ║
@@ -176,7 +178,7 @@ Cores:
 ║  └────────────────────────────────┘  ║
 ║                                        ║
 ║  ┌────────────────────────────────┐  ║
-║  │ 🌟 Avançar para A2 → B1 🌟     │  ║
+║  │ Avançar para A2 → B1          │  ║
 ║  │ Desafio: 80%+ em B1            │  ║
 ║  │          [Começar]             │  ║
 ║  └────────────────────────────────┘  ║
@@ -189,11 +191,11 @@ Cores:
 **Tela 2: Resultado < 80% (Falhou)**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA                           ║
+║ ART MANHA                            ║
 ║ RESULTADO DA PROVA B1                 ║
 ╠════════════════════════════════════════╣
 ║                                        ║
-║          78% ⚠️ NÃO PASSOU            ║
+║          78% - NÃO PASSOU             ║
 ║                                        ║
 ║   Você precisa de 80% para avançar.   ║
 ║   Você está perto! Continue em B1.    ║
@@ -204,7 +206,7 @@ Cores:
 ║   • Present Perfect Continuous        ║
 ║   • Phrasal Verbs (60% acertos)       ║
 ║                                        ║
-║      [🎵 Tentar Novamente em B1]      ║
+║      [Tentar Novamente em B1]         ║
 ║      [← Voltar ao Painel]             ║
 ║                                        ║
 ╚════════════════════════════════════════╝
@@ -213,32 +215,32 @@ Cores:
 **Tela 3: Resultado ≥ 80% (Passou!)**
 ```
 ╔════════════════════════════════════════╗
-║ 🎵 ART MANHA                           ║
-║ PARABÉNS! 🏆                          ║
+║ ART MANHA                            ║
+║ PARABÉNS!                           ║
 ╠════════════════════════════════════════╣
 ║                                        ║
-║          82% ✅ APROVADO!             ║
+║          82% - APROVADO!              ║
 ║                                        ║
-║   🏆 CERTIFICADO B1 CONQUISTADO! 🏆  ║
+║   CERTIFICADO B1 CONQUISTADO!         ║
 ║                                        ║
 ║   Acertos: 16 de 20 questões          ║
 ║                                        ║
 ║   NOVO NÍVEL LIBERADO:                ║
-║   🎵 Você agora está em NÍVEL B1      ║
+║   Você agora está em NÍVEL B1         ║
 ║                                        ║
 ║   Próximo: B2 (desafio)               ║
 ║   Certificados: 3 (A1, A2, B1)        ║
 ║                                        ║
-║  [📥 Download Certificado B1]         ║
-║  [🎵 Continuar em B1]                 ║
-║  [🌟 Avançar para B2]                 ║
+║  [Download Certificado B1]            ║
+║  [Continuar em B1]                    ║
+║  [Avançar para B2]                    ║
 ║                                        ║
 ╚════════════════════════════════════════╝
 ```
 
 ---
 
-## 🎨 Regras de Design
+## Regras de Design
 
 ### Tipografia
 - **Logo:** ART MANHA (custom)
@@ -274,11 +276,11 @@ Error:     #A52A2A (Vermelho)
 - Primary: Fundo marrom #7A2F2F, texto branco
 - Secondary: Fundo bege #F5E6D3, texto marrom
 - Hover: Escurecer 10%
-- Ícone: 🎵 no início (opcional)
+- Ícone: componente `Music` no início (opcional)
 
 ---
 
-## 📊 Resumo das Histórias
+## Resumo das Histórias
 
 | Persona | Problema | Fluxo Correto | Resultado |
 |---------|----------|----------------|-----------|
@@ -289,4 +291,4 @@ Error:     #A52A2A (Vermelho)
 ---
 
 **Documento:** 02-historia-rica.md (FL-004)  
-**Status:** ✅ COMPLETO
+**Status:** COMPLETO

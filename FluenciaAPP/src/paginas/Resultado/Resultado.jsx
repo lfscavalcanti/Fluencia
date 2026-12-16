@@ -1,24 +1,20 @@
+import { Check } from 'lucide-react';
+
 import styles from './Resultado.module.css';
 
+const parseTopicos = (topicos) => {
+  if (Array.isArray(topicos)) return topicos;
+  try {
+    const parsed = JSON.parse(topicos || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
 const Resultado = ({ resultado, onReiniciar }) => {
-  let dominados = [];
-  let pendentes = [];
-
-  try {
-    dominados = Array.isArray(resultado.topicosDominados)
-      ? resultado.topicosDominados
-      : JSON.parse(resultado.topicosDominados || '[]');
-  } catch {
-    dominados = [];
-  }
-
-  try {
-    pendentes = Array.isArray(resultado.topicosPendentes)
-      ? resultado.topicosPendentes
-      : JSON.parse(resultado.topicosPendentes || '[]');
-  } catch {
-    pendentes = [];
-  }
+  const dominados = parseTopicos(resultado.topicosDominados);
+  const pendentes = parseTopicos(resultado.topicosPendentes);
 
   const imprimirPDF = () => {
     window.print();
@@ -44,11 +40,11 @@ const Resultado = ({ resultado, onReiniciar }) => {
           {dominados.length > 0 ? (
             dominados.map((topico, idx) => (
               <div key={idx} className={styles.item_verde}>
-                ✓ {topico}
+                <Check size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />{topico}
               </div>
             ))
           ) : (
-            <p style={{ fontSize: '12px', color: '#888' }}>Nenhum tópico dominado.</p>
+            <p style={{ fontSize: '12px', color: 'var(--color-text-light)' }}>Nenhum tópico dominado.</p>
           )}
         </div>
 
@@ -61,7 +57,7 @@ const Resultado = ({ resultado, onReiniciar }) => {
               </div>
             ))
           ) : (
-            <p style={{ fontSize: '12px', color: '#137333' }}>Nenhuma pendência encontrada.</p>
+            <p style={{ fontSize: '12px', color: 'var(--color-success)' }}>Nenhuma pendência encontrada.</p>
           )}
         </div>
       </div>

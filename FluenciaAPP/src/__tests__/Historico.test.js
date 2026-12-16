@@ -134,7 +134,6 @@ describe('PaginaHistorico', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Melhorou/)).toBeInTheDocument();
-      expect(screen.getByText(/📈/)).toBeInTheDocument();
     });
   });
 
@@ -203,9 +202,9 @@ describe('resultadoService.obterHistorico', () => {
 
 // Teste manual (pode ser rodado manualmente até setup de Jest)
 export const testeManual = () => {
-  console.log('✓ Componente PaginaHistorico criado');
-  console.log('✓ Service resultado.js criado');
-  console.log('✓ Estrutura de testes pronta (ativar após npm install)');
+  console.log('Componente PaginaHistorico criado');
+  console.log('Service resultado.js criado');
+  console.log('Estrutura de testes pronta (ativar após npm install)');
   return true;
 };
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import styles from './PainelProfessor.module.css';
 import professorService from '../../services/professor';
 import PaginaGestaoQuestoes from '../GestaoQuestoes/GestaoQuestoes';
@@ -31,17 +31,17 @@ const PainelProfessor = ({ onVoltar }) => {
   const [erro, setErro] = useState(null);
   const [sucesso, setSucesso] = useState(null);
 
+  const carregarAlunos = useCallback(() => {
+    professorService.listarAlunos()
+      .then((res) => setAlunos(res.data))
+      .catch(() => setErro('Não foi possível carregar os alunos.'));
+  }, []);
+
   useEffect(() => {
     if (professor && !professor.primeiroAcesso) {
       carregarAlunos();
     }
-  }, [professor]);
-
-  const carregarAlunos = () => {
-    professorService.listarAlunos()
-      .then((res) => setAlunos(res.data))
-      .catch(() => setErro('Não foi possível carregar os alunos.'));
-  };
+  }, [professor, carregarAlunos]);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -72,7 +72,7 @@ const PainelProfessor = ({ onVoltar }) => {
       return;
     }
 
-    professorService.alterarSenha(professor.id, novaSenha)
+    professorService.alterarSenha(novaSenha)
       .then(() => {
         setSucesso('Senha alterada com sucesso!');
         setTelaTrocarSenha(false);
@@ -96,6 +96,20 @@ const PainelProfessor = ({ onVoltar }) => {
         }
       })
       .catch(() => setErro('Nenhum teste encontrado para este aluno.'));
+  };
+
+  const handleLogout = async () => {
+    setErro(null);
+    try {
+      await professorService.logout();
+      setProfessor(null);
+    } catch (error) {
+      if (error.response?.status === 401) {
+        setProfessor(null);
+      } else {
+        setErro('Não foi possível encerrar a sessão. Tente novamente.');
+      }
+    }
   };
 
   const handleSalvarQuestao = (e) => {
@@ -226,7 +240,7 @@ const PainelProfessor = ({ onVoltar }) => {
           <h2 className={styles.titulo}>Painel do Docente</h2>
           <p className={styles.subtitulo}>Professor: {professor.nome} (Código: {professor.codigo})</p>
         </div>
-        <button type="button" onClick={() => setProfessor(null)} className={styles.btn_sair}>
+        <button type="button" onClick={handleLogout} className={styles.btn_sair}>
           Sair
         </button>
       </div>
@@ -261,36 +275,43 @@ const PainelProfessor = ({ onVoltar }) => {
       {/* ABA 1: LISTA DE ALUNOS */}
       {abaAtiva === 'alunos' && (
         <div>
-          <table className={styles.tabela}>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Cadastro</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {alunos.map((a) => (
-                <tr key={a.id}>
-                  <td>#{a.id}</td>
-                  <td><strong>{a.nome}</strong></td>
-                  <td>{a.email}</td>
-                  <td>{new Date(a.dataCadastro).toLocaleDateString()}</td>
-                  <td>
-                    <button
-                      type="button"
-                      onClick={() => handleVerResultados(a)}
-                      className={styles.btn_pequeno}
-                    >
-                      Ver Resultados
-                    </button>
-                  </td>
+          <div
+            className={styles.tabelaContainer}
+            role="region"
+            aria-label="Lista de alunos e resultados"
+            tabIndex={0}
+          >
+            <table className={styles.tabela}>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Cadastro</th>
+                  <th>Ações</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {alunos.map((a) => (
+                  <tr key={a.id}>
+                    <td>#{a.id}</td>
+                    <td><strong>{a.nome}</strong></td>
+                    <td>{a.email}</td>
+                    <td>{new Date(a.dataCadastro).toLocaleDateString()}</td>
+                    <td>
+                      <button
+                        type="button"
+                        onClick={() => handleVerResultados(a)}
+                        className={styles.btn_pequeno}
+                      >
+                        Ver Resultados
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {alunoSelecionado && (
             <div className={styles.card_detalhes}>

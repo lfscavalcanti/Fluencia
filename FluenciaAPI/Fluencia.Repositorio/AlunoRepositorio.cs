@@ -23,6 +23,19 @@ namespace Fluencia.Repositorio
             return await _contexto.Alunos.FindAsync(id);
         }
 
+        public async Task<Aluno?> BuscarPorEmail(string email)
+        {
+            var emailNormalizado = email.Trim().ToLowerInvariant();
+            return await _contexto.Alunos
+                .FirstOrDefaultAsync(aluno => aluno.Email.ToLower() == emailNormalizado);
+        }
+
+        public async Task Atualizar(Aluno aluno)
+        {
+            _contexto.Alunos.Update(aluno);
+            await _contexto.SaveChangesAsync();
+        }
+
         public async Task<List<Aluno>> ListarTodos()
         {
             return await _contexto.Alunos.ToListAsync();

@@ -4,14 +4,14 @@ namespace FluenciaAPI.Dominio
     {
         public int Id { get; set; }
         
-        // ✨ FL-004: FK Aluno (relação)
+        // FL-004: FK Aluno (relação)
         public int AlunoId { get; set; }
         public virtual Aluno? Aluno { get; set; }
         
-        // ✨ FL-004: Tipo de prova (Diagnóstica ou Progressão)
+        // FL-004: Tipo de prova (Diagnóstica ou Progressão)
         public string TipoProva { get; set; } = "Progressao";  // "Diagnostica" ou "Progressao"
         
-        // ✨ FL-004: Nível da prova
+        // FL-004: Nível da prova
         public string NivelProva { get; set; } = "A1";  // "Mista" se diagnóstico, "A1"-"C2" se progressão
         
         // Existentes
@@ -20,6 +20,7 @@ namespace FluenciaAPI.Dominio
         public int QuantidadeQuestoes { get; set; }
         
         // Relacionamento com Questões (se existir)
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
         public virtual ICollection<Questao>? Questoes { get; set; }
     }
 }

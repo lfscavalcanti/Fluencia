@@ -1,13 +1,17 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using FluenciaAPI.Dominio;
 using Fluencia.Api.Models;
 using Fluencia.Repositorio.Interfaces;
 using Fluencia.Servicos.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Fluencia.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Policy = "ProfessorComSenhaAtualizada")]
+    [AutoValidateAntiforgeryToken]
     public class QuestaoController : ControllerBase
     {
         private readonly IQuestaoRepositorio _questaoRepositorio;
@@ -31,10 +35,13 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
+                var professorAutenticadoId = ObterProfessorAutenticadoId();
                 if (professorId <= 0)
                     return BadRequest("ProfessorId inválido.");
+                if (professorId != professorAutenticadoId)
+                    return Forbid();
 
-                var questoes = await _questaoService.ListarPorProfessor(professorId);
+                var questoes = await _questaoService.ListarPorProfessor(professorAutenticadoId);
                 return Ok(questoes);
             }
             catch (Exception ex)
@@ -50,12 +57,9 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
-                if (model.ProfessorId <= 0)
-                    return BadRequest("ProfessorId é obrigatório.");
-
                 var questao = new Questao
                 {
-                    ProfessorId = model.ProfessorId,
+                    ProfessorId = ObterProfessorAutenticadoId(),
                     Nivel = model.Nivel,
                     Topico = model.Topico,
                     Enunciado = model.Enunciado,
@@ -83,12 +87,10 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
-                var questao = await _questaoService.BuscarPorId(id);
+                var professorId = ObterProfessorAutenticadoId();
+                var questao = await _questaoService.BuscarPorIdEProfessor(id, professorId);
                 if (questao == null)
                     return NotFound("Questão não encontrada.");
-
-                if (questao.ProfessorId != model.ProfessorId)
-                    return Forbid("Você não tem permissão para editar esta questão.");
 
                 questao.Nivel = model.Nivel ?? questao.Nivel;
                 questao.Topico = model.Topico ?? questao.Topico;
@@ -112,16 +114,14 @@ namespace Fluencia.Api.Controllers
         // DELETE api/questao/{id} - Nova: Deletar questão (soft delete)
         [HttpDelete]
         [Route("{id}")]
-        public async Task<IActionResult> Deletar(int id, [FromQuery] int professorId)
+        public async Task<IActionResult> Deletar(int id)
         {
             try
             {
-                var questao = await _questaoService.BuscarPorId(id);
+                var professorId = ObterProfessorAutenticadoId();
+                var questao = await _questaoService.BuscarPorIdEProfessor(id, professorId);
                 if (questao == null)
                     return NotFound("Questão não encontrada.");
-
-                if (questao.ProfessorId != professorId)
-                    return Forbid("Você não tem permissão para deletar esta questão.");
 
                 await _questaoService.DeletarSoft(id);
                 return Ok("Questão deletada com sucesso.");
@@ -141,6 +141,7 @@ namespace Fluencia.Api.Controllers
             {
                 var questao = new Questao
                 {
+                    ProfessorId = ObterProfessorAutenticadoId(),
                     Nivel = model.Nivel,
                     Topico = model.Topico,
                     Enunciado = model.Enunciado,
@@ -188,7 +189,7 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
-                var questoes = await _questaoRepositorio.ListarTodos();
+                var questoes = await _questaoService.ListarPorProfessor(ObterProfessorAutenticadoId());
                 return Ok(questoes);
             }
             catch (Exception ex)
@@ -204,7 +205,9 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
-                var questao = await _questaoRepositorio.BuscarPorId(id);
+                var questao = await _questaoService.BuscarPorIdEProfessor(
+                    id,
+                    ObterProfessorAutenticadoId());
 
                 if (questao == null)
                     return NotFound("Questão não encontrada.");
@@ -224,7 +227,9 @@ namespace Fluencia.Api.Controllers
         {
             try
             {
-                var questao = await _questaoRepositorio.BuscarPorId(id);
+                var questao = await _questaoService.BuscarPorIdEProfessor(
+                    id,
+                    ObterProfessorAutenticadoId());
                 if (questao == null)
                     return NotFound("Questão não encontrada.");
 
@@ -235,6 +240,13 @@ namespace Fluencia.Api.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        private int ObterProfessorAutenticadoId()
+        {
+            return int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var professorId)
+                ? professorId
+                : 0;
         }
     }
 }

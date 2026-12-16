@@ -141,6 +141,41 @@ namespace Fluencia.Repositorio.Migrations
                     b.ToTable("Certificados");
                 });
 
+            modelBuilder.Entity("FluenciaAPI.Dominio.Prova", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int>("AlunoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataFinalizacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NivelProva")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuantidadeQuestoes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoProva")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlunoId");
+
+                    b.ToTable("Provas");
+                });
+
             modelBuilder.Entity("FluenciaAPI.Dominio.Questao", b =>
                 {
                     b.Property<int>("Id")
@@ -253,8 +288,18 @@ namespace Fluencia.Repositorio.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<int>("Acertos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<int>("AlunoId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("AvancouNivel")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<DateTime>("DataAvaliacao")
                         .HasColumnType("datetime2");
@@ -271,6 +316,14 @@ namespace Fluencia.Repositorio.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ProximoNivel")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<string>("TipoProva")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("TopicosDominados")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -279,9 +332,25 @@ namespace Fluencia.Repositorio.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TotalQuestoes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.HasKey("Id");
 
                     b.ToTable("Resultados");
+                });
+
+            modelBuilder.Entity("FluenciaAPI.Dominio.Prova", b =>
+                {
+                    b.HasOne("FluenciaAPI.Dominio.Aluno", "Aluno")
+                        .WithMany()
+                        .HasForeignKey("AlunoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Aluno");
                 });
 
             modelBuilder.Entity("FluenciaAPI.Dominio.Resposta", b =>
