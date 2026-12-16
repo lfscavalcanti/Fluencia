@@ -15,3 +15,8 @@ appsettings.local.json
 .vs/
 .vscode/
 .idea/
+.obsidian/
+
+## Arquivos locais
+*.rar
+*.png
